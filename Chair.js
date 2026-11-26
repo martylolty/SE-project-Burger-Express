@@ -1,0 +1,33 @@
+class chair extends furniture {
+  constructor(l, t) {
+    super(l);
+    this.table = t;
+  }
+
+  display() {
+    // Checks if the table in constructor to see if it exists and if chairs per table is less than or the same value as the GUI. If it does, the chair exists, otherwise, it doesn't.
+    if (this.table.exist && this.location <= params.chairs) {
+      this.exist = true;
+    } else {
+      this.exist = false;
+    }
+    
+    // When chairs exist, they are placed clockwise around the table starting from the top.
+    if (this.exist){
+      if (this.location == 1) {
+        // Top chair
+        circle(this.table.location.x + 25, this.table.location.y - 20, 20);
+      } else if (this.location == 2) {
+        // Right chair
+        circle(this.table.location.x + 70, this.table.location.y + 25, 20);
+      } else if (this.location == 3) {
+        // Bottom chair
+        circle(this.table.location.x + 25, this.table.location.y + 70, 20);
+      } else if (this.location == 4) {
+        // Left chair
+        circle(this.table.location.x - 20, this.table.location.y + 25, 20);
+      }
+    } else {
+    }
+  }
+}

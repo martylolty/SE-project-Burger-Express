@@ -1,5 +1,5 @@
 "use strict";
-
+// furniture variables
 let column = 0;
 let revenue = 0
 let tableSpace;
@@ -18,9 +18,23 @@ const params = {
   priceFood: 10,
   drivethru: false,
 };
+//customer variables
+let foods = []
+let ftemp
+let customers = []
+//all customers go to one table for now
+let totalcustomers = 1
+let groups = 0
+let groupsize
+//temps
+let ve
+//id's 
+let foodid = 0 
+let customerid = 0 
 
 function setup() {
-  createCanvas(1025, 800);
+  // furniture
+    createCanvas(1025, 800);
 
   let furn = gui.addFolder("Furniture");
   furn.add(params, "tables", 1, 12, 1).name("Tables");
@@ -56,10 +70,19 @@ function setup() {
   for (let i = 0; i < 6; i += 1) {
     stoveList.push(new stove(createVector(900, 175 + i * 100), i));
   }
+
+  // customer stuff
+  while (customers.length < totalcustomers){
+    spawngroups()
+  }
+  ve  = createVector(500,500)//i think this is the chair idk tho
+  
 }
 
 function draw() {
-  // Outside grass
+ 
+// furniture stuff
+    // Outside grass
   fill("#BCFF64");
   rect(0, 0, width, height);
   // Walls of business
@@ -80,21 +103,6 @@ function draw() {
   fill(50, 50, 255, 100);
   rect(675, 200, 25, 200);
 
-  // If drive through is active
-  if (params.drivethru) {
-    // Road
-    fill("#899778");
-    rect(0, 10, width, 95);
-    fill("#eeff00");
-    for (let i = 0; i < 12; i++) {
-      rect(0 + i * 100, 55, 50, 10);
-    }
-
-    // Window for service
-    fill(50, 50, 255, 100);
-    rect(780, 105, 100, 20);
-  }
-
   // Displays tables if they exist
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].display();
@@ -109,4 +117,40 @@ function draw() {
   for (let i = 0; i < params.stoves; i++) {
     stoveList[i].display();
   }
+
+   fill("white")
+  circle (100,500,20)//to visualize where the line is, doesn't do anything 
+  circle (500,500,20)// temp, to visualize where the chair is
+  fill("green")
+  for (let i = 0; i < customers.length; i++){
+    fill("red")
+    customers[i].draw()
+    customers[i].lineup(customers)
+    customers[i].movetochair(ve)
+    customers[i].lfmyfood(foods)
+    customers[i].pickfood()
+    customers[i].carryfood()
+    customers[i].moveback()
+  }
+  for (let i = 0; i  < foods.length; i++){
+    fill("green")
+    foods[i].draw()
+  }
+}
+
+function spawngroups(){
+  groupsize =  int(random(1,5))
+  if (groupsize + customers.length > totalcustomers){
+    groupsize = totalcustomers - customers.length ;
+  }
+    for (let i = 0; i < groupsize; i++){
+      //speed is temp for testing
+      customers.push(new customer(100 ,100,10,groups,customerid))
+      customerid = customerid  + 1
+    }
+  groups = groups + 1 
+}
+function createfood(cstmr){
+  ftemp = new food1(300,300,cstmr.id)
+  foods.push(ftemp)
 }

@@ -1,4 +1,4 @@
-class Employee extends Person {
+class Employee extends person {
   constructor(posx, posy, empNumber) {
     super(posx, posy);
     this.pos = createVector(posx, posy);
@@ -12,6 +12,8 @@ class Employee extends Person {
     this.state = "wandering";
     this.pauseTimer = 0;
     this.employeeNumber = empNumber
+    this.orderX = random(675,700)
+    this.orderY = random(150,600)
   }
   pickKitchenSpot() {
     let x = random(715, 985);
@@ -103,6 +105,9 @@ class Employee extends Person {
     if (this.state === "cooking") {
       this.makeFood();
     }
+    if (this.state === "complete"){
+      this.completeOrder();
+    }
   }
   moveToStove(stove) {
     let distance = dist(
@@ -133,10 +138,34 @@ class Employee extends Person {
     fill(0, 255, 0);
     rect(this.pos.x - 15, this.pos.y - 30, this.cookLength, 10);
     if (this.cookLength >= 30) {
-      this.state = "wandering";
+      this.state = "complete";
       this.stove.taken = false;
       this.time = millis();
       this.cookLength = 0;
+     
     }
   }
+
+  completeOrder(){
+   let distance = dist(
+      this.pos.x,
+      this.pos.y,
+      this.orderX,
+      this.orderY
+    );
+    if (distance > 5) {
+      let direction = createVector(
+        this.orderX - this.pos.x,
+        this.orderY - this.pos.y
+      );
+      direction.normalize();
+      direction.mult(params.workerSpeed);
+      this.pos.add(direction);}
+    else{
+      this.state = "wandering"
+    }
+
+    
+  }
 }
+

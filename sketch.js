@@ -156,7 +156,7 @@ function draw() {
   }
 
   // Displays stoves if they exist
-  for (let i = 0; i < params.stoves; i++) {
+  for (let i = 0; i < stoveList.length; i++) {
     stoveList[i].display();
   }
 

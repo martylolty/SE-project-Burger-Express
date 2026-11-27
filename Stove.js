@@ -6,7 +6,7 @@ class stove extends furniture{
 
   display(){
     
-    if(this.stoveNumber <= params.stoves){
+    if(this.stoveNumber < params.stoves){
       this.exist = true
     }else{
       this.exist = false

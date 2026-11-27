@@ -7,10 +7,10 @@ let tableCount = 0;
 let tableList = [];
 let chairList = [];
 let stoveList = [];
+let ingredientList = [];
 let employeeList = [];
 // Money
 let Revenue = 0;
-
 
 const gui = new lil.GUI();
 
@@ -23,7 +23,8 @@ const params = {
   priceFood: 10,
   drivethru: false,
   employees: 2,
-  workerSpeed: 1
+  workerSpeed: 1,
+  recipe: 1,
 };
 //customer variables
 let foods = []
@@ -53,10 +54,10 @@ function setup() {
 
   let manage = gui.addFolder("Management Decisions");
   manage.add(params, "priceFood", 10).name("Price of Food");
-  manage.add(params, "drivethru").name("Drive-Through");
   manage.add(params, "employees",1, 6, 1).name("Employees")
   manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed")
-  manage.add;
+  manage.add(params, "recipe", 1, 5, 1).name("Ingredients Needed to Make Food");
+  manage.add(params, "drivethru").name("Drive-Through");
 
   for (let j = 0; j < 3; j++) {
     tableSpace = 200;
@@ -80,6 +81,11 @@ function setup() {
     stoveList.push(new stove(createVector(900, 175 + i * 100), i));
   }
 
+    // Creates ingredient tables
+  for (let i = 0; i < 5; i += 1) {
+    ingredientList.push(new ingredient(createVector(700, 400 + i * 50), i));
+  }
+  
    for (let i = 0; i < 6; i += 1){
     employeeList.push(new Employee(random(700,1020),random(300,800), i + 1))}
 
@@ -118,7 +124,7 @@ function draw() {
   text(`O\nR\nD\nE\nR`, 650, 250)
   // Counter separating kitchen and wall
   fill(params.wall);
-  rect(675, 125, 25, 500);
+  rect(675, 125, 25, 525);
   fill(50, 50, 255, 100);
   rect(675, 200, 25, 200);
   // Business Information
@@ -159,6 +165,12 @@ function draw() {
   for (let i = 0; i < stoveList.length; i++) {
     stoveList[i].display();
   }
+
+  for (let i = 0; i < ingredientList.length; i++) {
+    ingredientList[i].display();
+  }
+
+  
 
    fill("white")
   circle (100,500,20)//to visualize where the line is, doesn't do anything 

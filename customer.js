@@ -25,7 +25,8 @@ class customer extends person {
   lineup(list) {
     if (this.ordered === false) {
       this.spot = list.indexOf(this);
-      this.destination.y = 500 - this.spot * 30;
+      this.destination.y = 300;
+      this.destination.x =650 - this.spot*30
       super.movement();
     }
     if (

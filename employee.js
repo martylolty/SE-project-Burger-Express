@@ -96,6 +96,9 @@ class Employee extends person {
       return;
     }
 
+    
+
+
     if (this.state === "wandering") {
       this.wander();
     }
@@ -129,9 +132,14 @@ class Employee extends person {
     }
   }
   makeFood() {
+    
+        if (!this.stove.exist){
+        this.state = "wandering"
+    }
     fill(255, 0, 0);
     rect(this.pos.x - 15, this.pos.y - 30, 30, 10);
 
+    
     if (this.cookLength < 30) {
       this.cookLength += 0.1;
     }
@@ -144,6 +152,10 @@ class Employee extends person {
       this.cookLength = 0;
      
     }
+
+
+
+    
   }
 
   completeOrder(){
@@ -168,4 +180,5 @@ class Employee extends person {
     
   }
 }
+
 

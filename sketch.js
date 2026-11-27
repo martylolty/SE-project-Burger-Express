@@ -190,7 +190,7 @@ function spawngroups(){
   }
     for (let i = 0; i < groupsize; i++){
       //speed is temp for testing
-      customers.push(new customer(100 ,100,10,groups,customerid))
+      customers.push(new customer(700 ,700,10,groups,customerid))
       customerid = customerid  + 1
     }
   groups = groups + 1 

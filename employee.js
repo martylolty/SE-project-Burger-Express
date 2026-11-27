@@ -1,0 +1,142 @@
+class Employee extends Person {
+  constructor(posx, posy, empNumber) {
+    super(posx, posy);
+    this.pos = createVector(posx, posy);
+    this.wanderTarget = this.pickKitchenSpot();
+    this.color = color(0, 0, 255);
+    this.radius = 10;
+    this.time = millis();
+    this.order = null;
+    this.cookLength = 0;
+    this.stove = null;
+    this.state = "wandering";
+    this.pauseTimer = 0;
+    this.employeeNumber = empNumber
+  }
+  pickKitchenSpot() {
+    let x = random(715, 985);
+    let y = random(140, 760);
+    return createVector(x, y);
+  }
+
+  wander() {
+    if (millis() - this.time > 3000) {
+      this.time = millis();
+      this.stove = this.findClosestStove();
+      if (this.stove != null) {
+        this.stove.taken = true;
+        this.state = "travelling";
+      }
+    }
+
+    if (this.pauseTimer > 0) {
+      this.pauseTimer -= 1;
+      if (this.pauseTimer === 0) {
+        this.wanderTarget = this.pickKitchenSpot();
+      }
+      return;
+    }
+
+    let distance = dist(
+      this.pos.x,
+      this.pos.y,
+      this.wanderTarget.x,
+      this.wanderTarget.y
+    );
+    if (distance > 5) {
+      let direction = p5.Vector.sub(this.wanderTarget, this.pos);
+      direction.normalize();
+      direction.mult(params.workerSpeed);
+      this.pos.add(direction);
+    } else {
+      this.pauseTimer = floor(random(120, 180));
+    }
+  }
+
+  findClosestStove() {
+    let shortestDistance = 1000000;
+    let closest = null;
+    for (let stove of stoveList) {
+      if (stove.exist && !stove.taken) {
+        let d = dist(
+          this.pos.x,
+          this.pos.y,
+          stove.location.x,
+          stove.location.y
+        );
+        if (d < shortestDistance) {
+          shortestDistance = d;
+          closest = stove;
+        }
+      }
+    }
+    return closest;
+  }
+
+  update() {
+    if (this.employeeNumber <= params.employees) {
+
+      if(!this.exist){
+        this.pos = this.pickKitchenSpot()
+        this.wanderTarget = this.pickKitchenSpot()
+        this.time = millis()
+      }
+      this.exist = true;
+    } else {
+      this.exist = false;
+
+      if (this.stove != null) {
+        this.stove.taken = false;
+        this.stove = null;
+        this.cookLength = 0;
+        this.state = "wandering";
+      }
+      return;
+    }
+
+    if (this.state === "wandering") {
+      this.wander();
+    }
+    if (this.state === "travelling") {
+      this.moveToStove(this.stove);
+    }
+    if (this.state === "cooking") {
+      this.makeFood();
+    }
+  }
+  moveToStove(stove) {
+    let distance = dist(
+      this.pos.x,
+      this.pos.y,
+      stove.location.x,
+      stove.location.y
+    );
+    if (distance > 5) {
+      let direction = createVector(
+        stove.location.x - this.pos.x,
+        stove.location.y - this.pos.y
+      );
+      direction.normalize();
+      direction.mult(params.workerSpeed);
+      this.pos.add(direction);
+    } else {
+      this.state = "cooking";
+    }
+  }
+  makeFood() {
+    fill(255, 0, 0);
+    rect(this.pos.x - 15, this.pos.y - 30, 30, 10);
+
+    if (this.cookLength < 30) {
+      this.cookLength += 0.1;
+    }
+    fill(0, 255, 0);
+    rect(this.pos.x - 15, this.pos.y - 30, this.cookLength, 10);
+    if (this.cookLength >= 30) {
+      this.state = "wandering";
+      this.stove.taken = false;
+      this.time = millis();
+      this.cookLength = 0;
+    }
+  }
+}

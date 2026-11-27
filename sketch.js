@@ -7,7 +7,7 @@ let tableCount = 0;
 let tableList = [];
 let chairList = [];
 let stoveList = [];
-
+let employeeList = [];
 // Money
 let Revenue = 0;
 
@@ -22,6 +22,8 @@ const params = {
   wall: "#ff8800",
   priceFood: 10,
   drivethru: false,
+  employees: 2,
+  workerSpeed: 1
 };
 //customer variables
 let foods = []
@@ -52,6 +54,8 @@ function setup() {
   let manage = gui.addFolder("Management Decisions");
   manage.add(params, "priceFood", 10).name("Price of Food");
   manage.add(params, "drivethru").name("Drive-Through");
+  manage.add(params, "employees",1, 6, 1).name("Employees")
+  manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed")
   manage.add;
 
   for (let j = 0; j < 3; j++) {
@@ -76,6 +80,10 @@ function setup() {
     stoveList.push(new stove(createVector(900, 175 + i * 100), i));
   }
 
+   for (let i = 0; i < 6; i += 1){
+    employeeList.push(new Employee(random(700,1020),random(300,800), i + 1))}
+
+  
   // customer stuff
   while (customers.length < totalcustomers){
     spawngroups()
@@ -170,6 +178,9 @@ function draw() {
     fill("green")
     foods[i].draw()
   }
+   for (let i = 0; i < employeeList.length; i += 1){
+    employeeList[i].draw()
+  employeeList[i].update()}
 }
 
 function spawngroups(){

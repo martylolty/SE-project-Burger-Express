@@ -23,7 +23,7 @@ class ingredient extends furniture{
     this.ingredients = this.ingredients - 1
     print(this.ingredients)
     if(this.ingredients < 1){
-      Revenue = Revenue - 50
+      Profit = Profit - 50
       this.ingredients = 10
     }
   }

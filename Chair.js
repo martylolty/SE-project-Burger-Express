@@ -1,7 +1,9 @@
 class chair extends furniture {
-  constructor(l, t) {
+  constructor(l, t,id) {
     super(l);
     this.table = t;
+    this.group = this.table.id
+    this.id = id
   }
 
   display() {
@@ -30,4 +32,15 @@ class chair extends furniture {
     } else {
     }
   }
+  getposition() {
+  if (this.location === 1) {
+    return createVector(this.table.location.x + 25, this.table.location.y - 20);
+  } else if (this.location === 2) {
+    return createVector(this.table.location.x + 70, this.table.location.y + 25);
+  } else if (this.location === 3) {
+    return createVector(this.table.location.x + 25, this.table.location.y + 70);
+  } else if (this.location === 4) {
+    return createVector(this.table.location.x - 20, this.table.location.y + 25);
+  }
+}
 }

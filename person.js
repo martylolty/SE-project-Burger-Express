@@ -1,12 +1,16 @@
 class person {
   constructor(posx, posy, speed) {
     this.pos = createVector(posx, posy);
-    this.destination = createVector(400, 400);
+    this.destination = createVector(400, 400); //placeholder value
     this.rad = 20;
     this.speed = speed;
+    this.exist = false;
+    this.color = color(255)
   }
   draw() {
-    circle(this.pos.x, this.pos.y, this.rad);
+    if (this.exist)
+    {fill(this.color)
+    circle(this.pos.x, this.pos.y, this.rad);}
   }
   movement() {
     if (this.pos.x > this.destination.x) {

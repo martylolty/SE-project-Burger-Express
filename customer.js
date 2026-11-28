@@ -12,7 +12,9 @@ class customer extends person {
     this.carrying = false;
     this.food = null;
     this.myfood = 0;
-    this.savechair;
+    this.savechair = null
+    this.table
+    this.chair
 
     this.chairpos = createVector(500, 500); //temp value since idk how the chair work yet
     this.spot;
@@ -26,7 +28,8 @@ class customer extends person {
     if (this.ordered === false) {
       this.spot = list.indexOf(this);
       this.destination.y = 300;
-      this.destination.x =650 - this.spot*30
+      this.destination.x = 650 - this.spot * 30
+      
       super.movement();
     }
     if (
@@ -36,14 +39,12 @@ class customer extends person {
       createfood(this) // creates food when a customer hits the front line, prob only temp
     }
   }
-
-  order() {}
+  findtable(){}
 
   movetochair(chair) {
-    if (this.ordered === true && this.seated === false) { //this line breaks it,
+    if (this.ordered === true && this.seated === false) {
       this.destination = chair;
       this.savechair = chair
-      print(this.savechair.x + " " + this.savechair.y)
       super.movement();
       if(dist(this.pos.x,this.pos.y,chair.x,chair.y) < 5){
         this.seated = true
@@ -80,7 +81,6 @@ class customer extends person {
       super.movement()
     }
   }
-
   eatfood() {}
 
   leavestore() {}

@@ -167,7 +167,7 @@ findClosestIngredientTable() {
       direction.mult(params.workerSpeed);
       this.pos.add(direction);
     } else {
-      
+      ingredientTable.used()
       this.stove = this.findClosestStove();
       if (this.stove != null) {
         this.ingredientTable.taken = false

@@ -3,6 +3,7 @@ class ingredient extends furniture{
     super(l, tn)
     this.location = l
     this.recipeID = tn
+    this.ingredients = 10
 
   }
 
@@ -15,6 +16,15 @@ class ingredient extends furniture{
     circle(this.location.x + 12.5, this.location.y + 25, 10)
     }else if(this.recipeID > params.recipe){
       this.exist = false
+    }
+  }
+
+  used(){
+    this.ingredients = this.ingredients - 1
+    print(this.ingredients)
+    if(this.ingredients < 1){
+      Revenue = Revenue - 50
+      this.ingredients = 10
     }
   }
 }

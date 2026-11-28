@@ -24,21 +24,26 @@ class customer extends person {
   }
   //parent has draw
 
-  lineup(list) {
-    if (this.ordered === false) {
-      this.spot = list.indexOf(this);
-      this.destination.y = 300;
-      this.destination.x = 650 - this.spot * 30
-      
-      super.movement();
+lineup(list) {
+  if (this.ordered === false) {
+    let waiting = [];
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].ordered === false) {
+        waiting.push(list[i]);
+      }
     }
-    if (
-      dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.ordered === false
+    this.spot = waiting.indexOf(this);
+    this.destination.y = 300;
+    this.destination.x = 650 - this.spot * 30;
+
+    super.movement();
+    if ( dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.spot === 0 && this.table !== undefined && this.chair !== undefined
     ) {
       this.ordered = true;
-      createfood(this) // creates food when a customer hits the front line, prob only temp
+      createfood(this);
     }
   }
+}
   findtable(){}
 
   movetochair(chair) {

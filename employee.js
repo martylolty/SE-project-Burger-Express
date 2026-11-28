@@ -15,6 +15,8 @@ class Employee extends person {
     this.employeeNumber = empNumber
     this.orderX = random(675,700)
     this.orderY = random(200,400)
+    this.orders = []
+    this.food = null
   }
   pickKitchenSpot() {
     let x = random(715, 985);
@@ -23,13 +25,14 @@ class Employee extends person {
   }
 
   wander() {
-    if (millis() - this.time > 3000) {
-      this.time = millis();
+    if (this.order === null) {
+      this.findOrder();}
+      if (this.order !== null){
       this.ingredientTable = this.findClosestIngredientTable();
       if (this.ingredientTable != null) {
         this.ingredientTable.taken = true;
         this.state = "Pick Ingredients";
-      }
+      return;}
     }
 
     if (this.pauseTimer > 0) {
@@ -55,7 +58,15 @@ class Employee extends person {
       this.pauseTimer = floor(random(120, 180));
     }
   }
-
+  findOrder(){
+    for (let customer of customers){
+      if (customer.ordered && !customer.assigned){
+        this.order = customer
+        customer.assigned = true
+        break;
+      }}
+    }
+  
   findClosestStove() {
     let shortestDistance = 1000000;
     let closest = null;
@@ -204,6 +215,8 @@ findClosestIngredientTable() {
     fill(0, 255, 0);
     rect(this.pos.x - 15, this.pos.y - 30, this.cookLength, 10);
     if (this.cookLength >= 30) {
+      this.food = new food1(this.pos.x,this.pos.y,this.order.id)
+    foods.push(this.food)
       this.state = "complete";
       this.stove.taken = false;
       this.time = millis();
@@ -217,6 +230,9 @@ findClosestIngredientTable() {
   }
 
   completeOrder(){
+    if (this.food !== null){
+    this.food.pos.x = this.pos.x;
+    this.food.pos.y = this.pos.y - 20;}
    let distance = dist(
       this.pos.x,
       this.pos.y,
@@ -233,6 +249,8 @@ findClosestIngredientTable() {
       this.pos.add(direction);}
     else{
       this.state = "wandering"
+      this.food = null
+      this.order = null
     }
 
     

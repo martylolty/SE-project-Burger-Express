@@ -21,6 +21,7 @@ class customer extends person {
     this.ordered = false;
     this.id = id;
     this.seated = false; 
+    this.orderid = 0
   }
   //parent has draw
 
@@ -34,17 +35,15 @@ lineup(list) {
     }
     this.spot = waiting.indexOf(this);
     this.destination.y = 300;
-    this.destination.x = 650 - this.spot * 30;
-
+    this.destination.x = 650 - this.spot * 20;
     super.movement();
     if ( dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.spot === 0 && this.table !== undefined && this.chair !== undefined
     ) {
+      this.orderid = list.indexOf(this)
       this.ordered = true;
     }
   }
 }
-  findtable(){}
-
   movetochair(chair) {
     if (this.ordered === true && this.seated === false) {
       this.destination = chair;

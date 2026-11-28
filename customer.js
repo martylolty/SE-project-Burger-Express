@@ -84,7 +84,25 @@ lineup(list) {
       super.movement()
     }
   }
-  eatfood() {}
-
+    patience(){
+    if(this.seated === true && this.timerstarted === false){
+      this.starttime = millis()
+      this.timerstarted = true
+    }
+    if(this.timerstarted === true && this.carrying === true){
+      this.time = (millis() - this.starttime)/1000
+    }
+        if (this.time < 10) {
+      this.rating = 5;
+    } else if (this.time < 20) {
+      this.rating = 4;
+    } else if (this.time < 30) {
+      this.rating = 3;
+    } else if (this.time < 40) {
+      this.rating = 2;
+    } else {
+      this.rating = 1;
+    }
+  }
   leavestore() {}
 }

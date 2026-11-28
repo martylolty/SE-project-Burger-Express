@@ -1,7 +1,8 @@
 class table extends furniture{
-  constructor(l, tn){
+  constructor(l, tn,id){
   super(l)
     this.tableNumber = tn
+    this.id  = id
   }
 
   display(){

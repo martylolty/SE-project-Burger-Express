@@ -14,7 +14,7 @@ class Employee extends person {
     this.pauseTimer = 0;
     this.employeeNumber = empNumber
     this.orderX = random(675,700)
-    this.orderY = random(150,600)
+    this.orderY = random(200,400)
   }
   pickKitchenSpot() {
     let x = random(715, 985);

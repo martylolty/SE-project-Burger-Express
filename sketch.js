@@ -39,6 +39,11 @@ let ve
 //id's 
 let foodid = 0 
 let customerid = 0 
+let tableid = 0;
+let chairid;
+let groupmembers = [];
+let tabletracker = 1;
+let chairtracker = 1;
 
 function setup() {
     createCanvas(1300, 800);
@@ -64,7 +69,7 @@ function setup() {
     for (let k = 0; k < 4; k++) {
       tableCount++;
       tableList.push(
-        new table(createVector(100 + column, tableSpace), tableCount)
+        new table(createVector(100 + column, tableSpace), tableCount,tableid)
       );
       tableSpace += 150;
     }
@@ -76,6 +81,7 @@ function setup() {
       chairList.push(new chair(column, tableList[i]));
     }
   }
+  setchairid(chairList);
 
   for (let i = 0; i < 6; i += 1) {
     stoveList.push(new stove(createVector(900, 175 + i * 100), i));
@@ -93,11 +99,10 @@ function setup() {
   // customer stuff
   while (customers.length < totalcustomers){
     spawngroups()
-  }
-  ve  = createVector(500,500)//i think this is the chair idk tho
-  
-}
+  }  
+  settablechairid(customers);
 
+}
 function draw() {
  
 // furniture stuff
@@ -180,12 +185,12 @@ function draw() {
     fill("red")
     customers[i].draw()
     customers[i].lineup(customers)
-    customers[i].movetochair(ve)
     customers[i].lfmyfood(foods)
     customers[i].pickfood()
     customers[i].carryfood()
     customers[i].moveback()
   }
+  movetosetchair(customers, chairList);
   for (let i = 0; i  < foods.length; i++){
     fill("green")
     foods[i].draw()
@@ -196,7 +201,7 @@ function draw() {
 }
 
 function spawngroups(){
-  groupsize =  int(random(1,5))
+  groupsize =  int(random(1,params.chairs + 1))
   if (groupsize + customers.length > totalcustomers){
     groupsize = totalcustomers - customers.length ;
   }
@@ -210,4 +215,46 @@ function spawngroups(){
 function createfood(cstmr){
   ftemp = new food1(300,300,cstmr.id)
   foods.push(ftemp)
+}
+function setchairid(listchair) {
+  for (let a = 1; a <= tableList.length; a++) {
+    chairid = 1;
+    for (let i = 0; i < listchair.length; i++) {
+      if (a === listchair[i].group) {
+        if (chairid <= params.chairs) {
+          listchair[i].id = chairid;
+          chairid = chairid + 1;
+        } else {
+          listchair[i].id = 0;
+        }
+      }
+    }
+  }
+}
+function settablechairid(listc) {
+  for (let a = 0; a < groups; a++) {
+    groupmembers = [];
+    chairtracker = 1;
+    for (let i = 0; i < listc.length; i++) {
+      if (listc[i].group === a) {
+        groupmembers.push(listc[i]);
+      }
+    }
+    for (let x = 0; x < groupmembers.length; x++) {
+      groupmembers[x].table = tabletracker;
+      groupmembers[x].chair = chairtracker;
+      chairtracker = chairtracker + 1;
+    }
+
+    tabletracker = tabletracker + 1;
+  }
+}
+function movetosetchair(customers, listchair) {
+  for (let i = 0; i < customers.length; i++) {
+    for (let a = 0; a < listchair.length; a++) {
+      if (customers[i].table === listchair[a].group && customers[i].chair === listchair[a].id) {
+        customers[i].movetochair(listchair[a].getposition());
+      }
+    }
+  }
 }

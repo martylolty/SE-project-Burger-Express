@@ -9,6 +9,7 @@ class Employee extends person {
     this.order = null;
     this.cookLength = 0;
     this.stove = null;
+    this.ingredientTable = null;
     this.state = "wandering";
     this.pauseTimer = 0;
     this.employeeNumber = empNumber
@@ -24,10 +25,10 @@ class Employee extends person {
   wander() {
     if (millis() - this.time > 3000) {
       this.time = millis();
-      this.stove = this.findClosestStove();
-      if (this.stove != null) {
-        this.stove.taken = true;
-        this.state = "travelling";
+      this.ingredientTable = this.findClosestIngredientTable();
+      if (this.ingredientTable != null) {
+        this.ingredientTable.taken = true;
+        this.state = "Pick Ingredients";
       }
     }
 
@@ -93,6 +94,11 @@ class Employee extends person {
         this.cookLength = 0;
         this.state = "wandering";
       }
+
+      if (this.ingredientTable != null){
+        this.ingredientTable.taken = false;
+        this.ingredientTable = null;
+      }
       return;
     }
 
@@ -102,6 +108,10 @@ class Employee extends person {
     if (this.state === "wandering") {
       this.wander();
     }
+    if (this.state === "Pick Ingredients")
+    {
+      this.getFood(this.ingredientTable);
+    }
     if (this.state === "travelling") {
       this.moveToStove(this.stove);
     }
@@ -110,6 +120,51 @@ class Employee extends person {
     }
     if (this.state === "complete"){
       this.completeOrder();
+    }
+  }
+findClosestIngredientTable() {
+    let shortestDistance = 1000000;
+    let closest = null;
+    for (let ingredientTable of ingredientList) {
+      if (ingredientTable.exist && !ingredientTable.taken) {
+        let d = dist(
+          this.pos.x,
+          this.pos.y,
+          ingredientTable.location.x,
+          ingredientTable.location.y
+        );
+        if (d < shortestDistance) {
+          shortestDistance = d;
+          closest = ingredientTable;
+        }
+      }
+    }return closest
+}
+  getFood(ingredientTable){
+    let distance = dist(
+      this.pos.x,
+      this.pos.y,
+      ingredientTable.location.x,
+      ingredientTable.location.y
+    );
+    if (distance > 5) {
+      let direction = createVector(
+        ingredientTable.location.x - this.pos.x,
+        ingredientTable.location.y - this.pos.y
+      );
+      direction.normalize();
+      direction.mult(params.workerSpeed);
+      this.pos.add(direction);
+    } else {
+      
+      this.stove = this.findClosestStove();
+      if (this.stove != null) {
+        this.ingredientTable.taken = false
+        this.ingredientTable = null
+        this.stove.taken = true;
+       this.state = "travelling";
+      }
+      
     }
   }
   moveToStove(stove) {
@@ -131,10 +186,13 @@ class Employee extends person {
       this.state = "cooking";
     }
   }
+
+  
   makeFood() {
     
-        if (!this.stove.exist){
+        if (this.stove === null || !this.stove.exist){
         this.state = "wandering"
+          return
     }
     fill(255, 0, 0);
     rect(this.pos.x - 15, this.pos.y - 30, 30, 10);
@@ -180,5 +238,6 @@ class Employee extends person {
     
   }
 }
+
 
 

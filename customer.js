@@ -40,7 +40,6 @@ lineup(list) {
     if ( dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.spot === 0 && this.table !== undefined && this.chair !== undefined
     ) {
       this.ordered = true;
-      createfood(this);
     }
   }
 }

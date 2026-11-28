@@ -9,9 +9,13 @@ let chairList = [];
 let stoveList = [];
 let ingredientList = [];
 let employeeList = [];
-// Money
-let Revenue = 0;
 
+// Money and tracking of other things
+let Revenue = 0;
+let Profit = 0;
+let ratingList = [1];
+
+// GUI 
 const gui = new lil.GUI();
 
 const params = {
@@ -26,10 +30,12 @@ const params = {
   workerSpeed: 1,
   recipe: 1,
 };
+
 //customer variables
 let foods = []
 let ftemp
 let customers = []
+
 //all customers go to one table for now
 let totalcustomers = 1
 let groups = 0
@@ -105,40 +111,72 @@ function setup() {
 }
 function draw() {
  
-// furniture stuff
-    // Outside grass
-  textAlign(CENTER)
+// Restaurant Designs
+  
+  // Outside grass
+  textAlign(CENTER);
   background("#BCFF64");
+  
   // Walls of business
   fill(params.wall);
   rect(0, 100, width, height);
+  
   // Floor of business
   fill("#899778");
   rect(25, 125, 675, 650);
+  
   // Kitchen floor
   fill(0);
   rect(700, 125, 300, 650);
+  
   // Welcome mat
   fill("brown");
   rect(575, 725, 100, 50);
+  
   // Ordering mat
   rect(625, 200, 50, 200)
   fill(0)
   textSize(20)
   text(`Welcome!`, 625, 755)
   text(`O\nR\nD\nE\nR`, 650, 250)
+  
   // Counter separating kitchen and wall
   fill(params.wall);
   rect(675, 125, 25, 525);
   fill(50, 50, 255, 100);
   rect(675, 200, 25, 200);
-  // Business Information
+  
+  // Business Information box on the side of the screen
   fill(255);
   rect(1025, 125, 250, 650);
   fill(0)
   text(`${params.name}\nManagement Info`, 1150, 150)
-  text(`Current Revenue = ${Revenue}`, 1150, 250)
   
+  // Stars
+  textSize(50)
+  text(`*****`, 1150, 230)
+  
+  // Box the covers stars to create an illusion of showing your rating
+  fill(255)
+  strokeWeight(0)
+  let ratings = 0
+  for(let i = 0; i < ratingList.length; i++){
+    ratings = ratings + ratingList[i]
+  }
+  ratings = round((ratings / ratingList.length)*10)/10
+  if(ratings > 5.1){
+    ratings = 5
+  }
+  let blocker = map(ratings, 0, 5, 5, 0)
+  rect(1220, 183, - 20 - (blocker*20), 30)
+  strokeWeight(1)
+  
+  // Text under the ratings
+  fill(0)
+  textSize(20)
+  text(`Rating = ${ratings}`, 1150, 240)
+  text(`Current Revenue = $${Revenue}`, 1150, 275)
+  text(`Current Profit = $${Profit}`, 1150, 300)
 
   // If drive through is active
   if (params.drivethru) {
@@ -149,7 +187,6 @@ function draw() {
     for (let i = 0; i < 12; i++) {
       rect(0 + i * 100, 55, 50, 10);
     }
-
     // Window for service
     fill(50, 50, 255, 100);
     rect(780, 105, 100, 20);
@@ -171,11 +208,11 @@ function draw() {
     stoveList[i].display();
   }
 
+  // Displays ingredient 
   for (let i = 0; i < ingredientList.length; i++) {
     ingredientList[i].display();
   }
 
-  
 
    fill("white")
   circle (100,500,20)//to visualize where the line is, doesn't do anything 
@@ -256,5 +293,25 @@ function movetosetchair(customers, listchair) {
         customers[i].movetochair(listchair[a].getposition());
       }
     }
+  }
+}
+
+function getMoney() {
+  Profit = Profit + 50;
+  Revenue = Revenue + 50;
+}
+// Testing Features
+function keyPressed() {
+  if (key === "q") {
+    ratingList.push(5);
+  }
+  if (key === "w") {
+    ratingList.push(1);
+  }
+  if (key === "a") {
+    getMoney();
+  }
+  if (key === "s") {
+    Profit = Profit - 50;
   }
 }

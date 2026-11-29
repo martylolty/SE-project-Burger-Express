@@ -74,6 +74,7 @@ function setup() {
     tableSpace = 200;
     for (let k = 0; k < 4; k++) {
       tableCount++;
+      tableid = tableCount;
       tableList.push(
         new table(createVector(100 + column, tableSpace), tableCount,tableid)
       );

@@ -15,6 +15,7 @@ class customer extends person {
     this.savechair = null
     this.table
     this.chair
+    this.exist = true
 
     this.chairpos = createVector(500, 500); //temp value since idk how the chair work yet
     this.spot;

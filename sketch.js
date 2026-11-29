@@ -1,117 +1,318 @@
-class customer extends person {
-  constructor(posx, posy, speed, group, id) {
-    //things i want to add patience, might order mode if the food comes out fast,
-    super(posx, posy, speed);
-    this.rad = 20;
-    this.posx = posx;
-    this.posy = posy;
-    this.speed = speed;
-    this.group = group;
-    this.destination = createVector(100, 500);
-    //carrying variables
-    this.carrying = false;
-    this.food = null;
-    this.myfood = 0;
-    this.savechair = null;
-    this.table;
-    this.chair;
+"use strict";
+// furniture variables
+let column = 0;
+let revenue = 0
+let tableSpace;
+let tableCount = 0;
+let tableList = [];
+let chairList = [];
+let stoveList = [];
+let ingredientList = [];
+let employeeList = [];
 
-    this.chairpos = createVector(500, 500); //temp value since idk how the chair work yet
-    this.spot;
-    this.ordered = false;
-    this.id = id;
-    this.seated = false;
-    this.orderid = 0;
+// Money and tracking of other things
+let Revenue = 0;
+let Profit = 0;
+let ratingList = [1];
+
+// GUI 
+const gui = new lil.GUI();
+
+const params = {
+  tables: 4,
+  chairs: 4,
+  stoves: 1,
+  name: "Burger Express",
+  wall: "#ff8800",
+  priceFood: 10,
+  drivethru: false,
+  employees: 2,
+  workerSpeed: 1,
+  recipe: 1,
+};
+
+//customer variables
+let foods = []
+let ftemp
+let customers = []
+
+//all customers go to one table for now
+let totalcustomers = 1
+let groups = 0
+let groupsize
+//temps
+let ve
+//id's 
+let foodid = 0 
+let customerid = 0 
+let tableid = 0;
+let chairid;
+let groupmembers = [];
+let tabletracker = 1;
+let chairtracker = 1;
+
+function setup() {
+    createCanvas(1300, 800);
+  // furniture
+  let furn = gui.addFolder("Furniture");
+  furn.add(params, "tables", 1, 12, 1).name("Tables");
+  furn.add(params, "chairs", 1, 4, 1).name("Chairs per table");
+  furn.add(params, "stoves", 1, 6, 1).name("Stoves");
+
+  let custom = gui.addFolder("Customization");
+  custom.add(params, "name").name("Business Name");
+  custom.addColor(params, "wall").name("Wall colour");
+
+  let manage = gui.addFolder("Management Decisions");
+  manage.add(params, "priceFood", 10).name("Price of Food");
+  manage.add(params, "employees",1, 6, 1).name("Employees")
+  manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed")
+  manage.add(params, "recipe", 1, 5, 1).name("Ingredients Needed to Make Food");
+  manage.add(params, "drivethru").name("Drive-Through");
+
+  for (let j = 0; j < 3; j++) {
+    tableSpace = 200;
+    for (let k = 0; k < 4; k++) {
+      tableCount++;
+      tableid = tableCount;
+      tableList.push(
+        new table(createVector(100 + column, tableSpace), tableCount,tableid)
+      );
+      tableSpace += 150;
+    }
+    column += 175;
   }
-  //parent has draw
 
-  lineup(list) {
-    if (this.ordered === false) {
-      let waiting = [];
-      for (let i = 0; i < list.length; i++) {
-        if (list[i].ordered === false) {
-          waiting.push(list[i]);
+  for (let column = 1; column < 5; column++) {
+    for (let i = 0; i < tableList.length; i += 1) {
+      chairList.push(new chair(column, tableList[i]));
+    }
+  }
+  setchairid(chairList);
+
+  for (let i = 0; i < 6; i += 1) {
+    stoveList.push(new stove(createVector(900, 175 + i * 100), i));
+  }
+
+    // Creates ingredient tables
+  for (let i = 0; i < 5; i += 1) {
+    ingredientList.push(new ingredient(createVector(700, 400 + i * 50), i));
+  }
+  
+   for (let i = 0; i < 6; i += 1){
+    employeeList.push(new Employee(random(700,1020),random(300,800), i + 1))}
+
+  
+  // customer stuff
+  while (customers.length < totalcustomers){
+    spawngroups()
+  }  
+  settablechairid(customers);
+
+}
+function draw() {
+ 
+// Restaurant Designs
+  
+  // Outside grass
+  textAlign(CENTER);
+  background("#BCFF64");
+  
+  // Walls of business
+  fill(params.wall);
+  rect(0, 100, width, height);
+  
+  // Floor of business
+  fill("#899778");
+  rect(25, 125, 675, 650);
+  
+  // Kitchen floor
+  fill(0);
+  rect(700, 125, 300, 650);
+  
+  // Welcome mat
+  fill("brown");
+  rect(575, 725, 100, 50);
+  
+  // Ordering mat
+  rect(625, 200, 50, 200)
+  fill(0)
+  textSize(20)
+  text(`Welcome!`, 625, 755)
+  text(`O\nR\nD\nE\nR`, 650, 250)
+  
+  // Counter separating kitchen and wall
+  fill(params.wall);
+  rect(675, 125, 25, 525);
+  fill(50, 50, 255, 100);
+  rect(675, 200, 25, 200);
+  
+  // Business Information box on the side of the screen
+  fill(255);
+  rect(1025, 125, 250, 650);
+  fill(0)
+  text(`${params.name}\nManagement Info`, 1150, 150)
+  
+  // Stars
+  textSize(50)
+  text(`*****`, 1150, 230)
+  
+  // Box the covers stars to create an illusion of showing your rating
+  fill(255)
+  strokeWeight(0)
+  let ratings = 0
+  for(let i = 0; i < ratingList.length; i++){
+    ratings = ratings + ratingList[i]
+  }
+  ratings = round((ratings / ratingList.length)*10)/10
+  if(ratings > 5.1){
+    ratings = 5
+  }
+  let blocker = map(ratings, 0, 5, 5, 0)
+  rect(1220, 183, - 20 - (blocker*20), 30)
+  strokeWeight(1)
+  
+  // Text under the ratings
+  fill(0)
+  textSize(20)
+  text(`Rating = ${ratings}`, 1150, 240)
+  text(`Current Revenue = $${Revenue}`, 1150, 275)
+  text(`Current Profit = $${Profit}`, 1150, 300)
+
+  // If drive through is active
+  if (params.drivethru) {
+    // Road
+    fill("#899778");
+    rect(0, 10, width, 95);
+    fill("#eeff00");
+    for (let i = 0; i < 12; i++) {
+      rect(0 + i * 100, 55, 50, 10);
+    }
+    // Window for service
+    fill(50, 50, 255, 100);
+    rect(780, 105, 100, 20);
+  }
+
+  
+  // Displays tables if they exist
+  for (let i = 0; i < tableList.length; i++) {
+    tableList[i].display();
+  }
+
+  // Displays chairs if they exist
+  for (let i = 0; i < chairList.length; i++) {
+    chairList[i].display();
+  }
+
+  // Displays stoves if they exist
+  for (let i = 0; i < stoveList.length; i++) {
+    stoveList[i].display();
+  }
+
+  // Displays ingredient 
+  for (let i = 0; i < ingredientList.length; i++) {
+    ingredientList[i].display();
+  }
+
+
+   fill("white")
+  circle (100,500,20)//to visualize where the line is, doesn't do anything 
+  circle (500,500,20)// temp, to visualize where the chair is
+  fill("green")
+  for (let i = 0; i < customers.length; i++){
+    fill("red")
+    customers[i].draw()
+    customers[i].lineup(customers)
+    customers[i].lfmyfood(foods)
+    customers[i].pickfood()
+    customers[i].carryfood()
+    customers[i].moveback()
+  }
+  movetosetchair(customers, chairList);
+  for (let i = 0; i  < foods.length; i++){
+    fill("green")
+    foods[i].draw()
+  }
+   for (let i = 0; i < employeeList.length; i += 1){
+    employeeList[i].draw()
+  employeeList[i].update()}
+}
+
+function spawngroups(){
+  groupsize =  int(random(1,params.chairs + 1))
+  if (groupsize + customers.length > totalcustomers){
+    groupsize = totalcustomers - customers.length ;
+  }
+    for (let i = 0; i < groupsize; i++){
+      //speed is temp for testing
+      customers.push(new customer(700 ,700,5,groups,customerid))
+      customerid = customerid  + 1
+    }
+  groups = groups + 1 
+}
+function createfood(cstmr){
+  ftemp = new food1(300,300,cstmr.id)
+  foods.push(ftemp)
+}
+function setchairid(listchair) {
+  for (let a = 1; a <= tableList.length; a++) {
+    chairid = 1;
+    for (let i = 0; i < listchair.length; i++) {
+      if (a === listchair[i].group) {
+        if (chairid <= params.chairs) {
+          listchair[i].id = chairid;
+          chairid = chairid + 1;
+        } else {
+          listchair[i].id = 0;
         }
       }
-      this.spot = waiting.indexOf(this);
-      this.destination.y = 300;
-      this.destination.x = 650 - this.spot * 20;
-      super.movement();
-      if (
-        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
-          2 &&
-        this.spot === 0 &&
-        this.table !== undefined &&
-        this.chair !== undefined
-      ) {
-        this.orderid = list.indexOf(this);
-        this.ordered = true;
+    }
+  }
+}
+function settablechairid(listc) {
+  for (let a = 0; a < groups; a++) {
+    groupmembers = [];
+    chairtracker = 1;
+    for (let i = 0; i < listc.length; i++) {
+      if (listc[i].group === a) {
+        groupmembers.push(listc[i]);
+      }
+    }
+    for (let x = 0; x < groupmembers.length; x++) {
+      groupmembers[x].table = tabletracker;
+      groupmembers[x].chair = chairtracker;
+      chairtracker = chairtracker + 1;
+    }
+
+    tabletracker = tabletracker + 1;
+  }
+}
+function movetosetchair(customers, listchair) {
+  for (let i = 0; i < customers.length; i++) {
+    for (let a = 0; a < listchair.length; a++) {
+      if (customers[i].table === listchair[a].group && customers[i].chair === listchair[a].id) {
+        customers[i].movetochair(listchair[a].getposition());
       }
     }
   }
-  movetochair(chair) {
-    if (this.ordered === true && this.seated === false) {
-      this.destination = chair;
-      this.savechair = chair;
-      super.movement();
-      if (dist(this.pos.x, this.pos.y, chair.x, chair.y) < 5) {
-        this.seated = true;
-      }
-    }
+}
+
+function getMoney() {
+  Profit = Profit + 50;
+  Revenue = Revenue + 50;
+}
+// Testing Features
+function keyPressed() {
+  if (key === "q") {
+    ratingList.push(5);
   }
-  lfmyfood(listf) {
-    if (this.carrying === false && this.seated === true) {
-      for (let i = 0; i < listf.length; i++) {
-        if (listf[i].id === this.id) {
-          this.food = listf[i];
-          this.destination = this.food.pos;
-          super.movement();
-        }
-      }
-    }
+  if (key === "w") {
+    ratingList.push(1);
   }
-  pickfood() {
-    if (this.food !== null) {
-      if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 5) {
-        this.carrying = true;
-      }
-    }
+  if (key === "a") {
+    getMoney();
   }
-  carryfood() {
-    if (this.carrying === true) {
-      this.food.pos.x = this.pos.x;
-      this.food.pos.y = this.pos.y - 25;
-    }
+  if (key === "s") {
+    Profit = Profit - 50;
   }
-  moveback() {
-    if (
-      this.seated === true &&
-      dist(this.pos.x, this.pos.y, this.savechair.x, this.savechair.y) &&
-      this.carrying === true
-    ) {
-      this.destination = this.savechair;
-      super.movement();
-    }
-  }
-  patience() {
-    if (this.seated === true && this.timerstarted === false) {
-      this.starttime = millis();
-      this.timerstarted = true;
-    }
-    if (this.timerstarted === true && this.carrying === true) {
-      this.time = (millis() - this.starttime) / 1000;
-    }
-    if (this.time < 10) {
-      this.rating = 5;
-    } else if (this.time < 20) {
-      this.rating = 4;
-    } else if (this.time < 30) {
-      this.rating = 3;
-    } else if (this.time < 40) {
-      this.rating = 2;
-    } else {
-      this.rating = 1;
-    }
-  }
-  leavestore() {}
 }

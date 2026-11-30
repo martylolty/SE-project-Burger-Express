@@ -1,6 +1,5 @@
 class customer extends person {
   constructor(posx, posy, speed, group, id) {
-    //things i want to add patience, might order mode if the food comes out fast, 
     super(posx, posy, speed);
     this.rad = 20;
     this.posx = posx;
@@ -11,47 +10,54 @@ class customer extends person {
     //carrying variables
     this.carrying = false;
     this.food = null;
-    this.myfood = 0;
-    this.savechair = null
-    this.table
-    this.chair
-    this.exist = true
+    this.savechair = null;
+    this.table;
+    this.chair;
+    this.exist = true;
 
-    this.chairpos = createVector(500, 500); //temp value since idk how the chair work yet
     this.spot;
     this.ordered = false;
     this.id = id;
-    this.seated = false; 
-    this.orderid = 0
+    this.seated = false;
+    //rating system things for the timer
+    this.time = 0;
+    this.starttime = 0;
+    this.rating = 0;
+    this.timerstarted = false;
   }
-  
   //parent has draw
-lineup(list) {
-  if (this.ordered === false) {
-    let waiting = [];
-    for (let i = 0; i < list.length; i++) {
-      if (list[i].ordered === false) {
-        waiting.push(list[i]);
+
+  lineup(list) {
+    if (this.ordered === false) {
+      let waiting = [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].ordered === false) {
+          waiting.push(list[i]);
+        }
+      }
+      this.spot = waiting.indexOf(this);
+      this.destination.y = 300;
+      this.destination.x = 650 - this.spot * 20;
+      super.movement();
+      if (
+        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
+          2 &&
+        this.spot === 0 &&
+        this.table !== undefined &&
+        this.chair !== undefined &&
+        frameCount % 100 == 0
+      ) {
+        this.ordered = true;
       }
     }
-    this.spot = waiting.indexOf(this);
-    this.destination.y = 300;
-    this.destination.x = 650 - this.spot * 20;
-    super.movement();
-    if ( dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.spot === 0 && this.table !== undefined && this.chair !== undefined
-    ) {
-      this.orderid = list.indexOf(this)
-      this.ordered = true;
-    }
   }
-}
   movetochair(chair) {
     if (this.ordered === true && this.seated === false) {
       this.destination = chair;
-      this.savechair = chair
+      this.savechair = chair;
       super.movement();
-      if(dist(this.pos.x,this.pos.y,chair.x,chair.y) < 5){
-        this.seated = true
+      if (dist(this.pos.x, this.pos.y, chair.x, chair.y) < 5) {
+        this.seated = true;
       }
     }
   }
@@ -60,8 +66,10 @@ lineup(list) {
       for (let i = 0; i < listf.length; i++) {
         if (listf[i].id === this.id) {
           this.food = listf[i];
-          this.destination = this.food.pos;
-          super.movement();
+          if (this.food.ready === true) {
+            this.destination = this.food.pos;
+            super.movement();
+          }
         }
       }
     }
@@ -70,41 +78,71 @@ lineup(list) {
     if (this.food !== null) {
       if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 5) {
         this.carrying = true;
-        getMoney();
       }
     }
   }
   carryfood() {
-    if (this.carrying === true) {
+    if (this.carrying === true && this.food.eat === false) {
       this.food.pos.x = this.pos.x;
       this.food.pos.y = this.pos.y - 25;
     }
   }
-  moveback(){
-    if  (this.seated === true &&dist(this.pos.x,this.pos.y,this.savechair.x,this.savechair.y) && this.carrying===  true){
-      this.destination = this.savechair
-      super.movement()
+  moveback() {
+    if (this.seated === true && this.carrying === true) {
+      this.destination = this.savechair;
+      super.movement();
     }
   }
-    patience(){
-    if(this.seated === true && this.timerstarted === false){
-      this.starttime = millis()
-      this.timerstarted = true
+
+  eatfood() {
+    if ( this.carrying === true && this.food !== null && dist(this.pos.x, this.pos.y, this.savechair.x, this.savechair.y) < 5 && this.seated === true) {
+      this.food.eat = true;
     }
-    if(this.timerstarted === true && this.carrying === true){
-      this.time = (millis() - this.starttime)/1000
+  }
+  eatingfood(){
+    if(this.food.eat === true){
+      fill("red")
+      this.food
     }
-        if (this.time < 10) {
-      ratingList.push(5);
+  }
+  patience() {
+    if (this.seated === true && this.timerstarted === false) {
+      this.starttime = millis();
+      this.timerstarted = true;
+    }
+    if (this.timerstarted === true && this.carrying === true) {
+      this.time = (millis() - this.starttime) / 1000;
+    }
+    if (this.time < 10) {
+      this.rating = 5;
     } else if (this.time < 20) {
-      ratingList.push(4);
+      this.rating = 4;
     } else if (this.time < 30) {
-      ratingList.push(3);
+      this.rating = 3;
     } else if (this.time < 40) {
-      ratingList.push(2);
+      this.rating = 2;
     } else {
-      ratingList.push(1);
+      this.rating = 1;
     }
   }
-  leavestore() {}
+  reposfood() {
+    if (this.savechair !== null && this.food !== null) {
+      if (this.food.eat === true) {
+        if (this.chair === 1) {
+          this.food.pos.y = this.pos.y + 30;
+        }
+        if (this.chair === 2) {
+          this.food.pos.y = this.pos.y + 5;
+          this.food.pos.x = this.pos.x - 30;
+        }
+        if (this.chair === 3) {
+          this.food.pos.y = this.pos.y - 30;
+        }
+        if (this.chair === 4) {
+          this.food.pos.y = this.pos.y + 5;
+          this.food.pos.x = this.pos.x+ 30
+        }
+      }
+    }
+  }
 }

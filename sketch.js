@@ -1,8 +1,5 @@
 "use strict";
-// furniture variables
-let column = 0;
-let revenue = 0
-let tableSpace;
+// Furniture variables
 let tableCount = 0;
 let tableList = [];
 let chairList = [];
@@ -10,12 +7,21 @@ let stoveList = [];
 let ingredientList = [];
 let employeeList = [];
 
+// Variables used to create designs
+let xtile1,
+  ytile1 = 125;
+let xtile2,
+  ytile2 = 150;
+let column = 0;
+let tableSpace;
+
 // Money and tracking of other things
 let Revenue = 0;
 let Profit = 0;
 let ratingList = [1];
+let employeePayTime = 0;
 
-// GUI 
+// GUI
 const gui = new lil.GUI();
 
 const params = {
@@ -29,22 +35,26 @@ const params = {
   employees: 2,
   workerSpeed: 1,
   recipe: 1,
+  workerPay: 17,
+  timePay: 60,
 };
 
 //customer variables
-let foods = []
-let ftemp
-let customers = []
+let foods = [];
+let ftemp;
+let customers = [];
 
 //all customers go to one table for now
-let totalcustomers = 1
-let groups = 0
-let groupsize
+let totalcustomers = 1;
+let groups = 0;
+let groupsize;
+
 //temps
-let ve
-//id's 
-let foodid = 0 
-let customerid = 0 
+let ve;
+
+//id's / tracking
+let foodid = 0;
+let customerid = 0;
 let tableid = 0;
 let chairid;
 let groupmembers = [];
@@ -52,24 +62,29 @@ let tabletracker = 1;
 let chairtracker = 1;
 
 function setup() {
-    createCanvas(1300, 800);
-  // furniture
+  createCanvas(1600, 800);
+  // Furniture
   let furn = gui.addFolder("Furniture");
   furn.add(params, "tables", 1, 12, 1).name("Tables");
   furn.add(params, "chairs", 1, 4, 1).name("Chairs per table");
   furn.add(params, "stoves", 1, 6, 1).name("Stoves");
 
+  // Random customization
   let custom = gui.addFolder("Customization");
   custom.add(params, "name").name("Business Name");
   custom.addColor(params, "wall").name("Wall colour");
 
+  // GUI changes that have impact on business
   let manage = gui.addFolder("Management Decisions");
   manage.add(params, "priceFood", 10).name("Price of Food");
-  manage.add(params, "employees",1, 6, 1).name("Employees")
-  manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed")
-  manage.add(params, "recipe", 1, 5, 1).name("Ingredients Needed to Make Food");
+  manage.add(params, "workerPay", 17).name("Worker Wage");
+  manage.add(params, "timePay", 1).name("Seconds Until Employees are Paid");
+  manage.add(params, "employees", 1, 6, 1).name("Employees");
+  manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed");
+  manage.add(params, "recipe", 1, 5, 1).name("Ingredients to Make Food");
   manage.add(params, "drivethru").name("Drive-Through");
 
+  // Create tables
   for (let j = 0; j < 3; j++) {
     tableSpace = 200;
     for (let k = 0; k < 4; k++) {
@@ -83,6 +98,7 @@ function setup() {
     column += 175;
   }
 
+  // Create chairs for each table, assigns chairs with a number 1, 2, 3, 4 which then means, top, right, bottom, left of the table
   for (let column = 1; column < 5; column++) {
     for (let i = 0; i < tableList.length; i += 1) {
       chairList.push(new chair(column, tableList[i]));
@@ -90,15 +106,17 @@ function setup() {
   }
   setchairid(chairList);
 
+  // Creates stoves
   for (let i = 0; i < 6; i += 1) {
     stoveList.push(new stove(createVector(900, 175 + i * 100), i));
   }
 
-    // Creates ingredient tables
+  // Creates ingredient tables
   for (let i = 0; i < 5; i += 1) {
     ingredientList.push(new ingredient(createVector(700, 400 + i * 50), i));
   }
-  
+
+  // Creates Employees
    for (let i = 0; i < 6; i += 1){
     employeeList.push(new Employee(random(700,1020),random(300,800), i + 1))}
 
@@ -110,90 +128,111 @@ function setup() {
   settablechairid(customers);
 
 }
+
 function draw() {
- 
-// Restaurant Designs
-  
+ // Restaurant Designs
+
   // Outside grass
   textAlign(CENTER);
   background("#BCFF64");
-  
+
   // Walls of business
   fill(params.wall);
-  rect(0, 100, width, height);
-  
+  rect(0, 100, 1300, height);
+
   // Floor of business
   fill("#899778");
   rect(25, 125, 675, 650);
-  
+
   // Kitchen floor
   fill(0);
   rect(700, 125, 300, 650);
-  
+  fill(255);
+
+  // Kitchen tiles checkerboard design
+  for (let i = 0; i < 13; i++) {
+    let xtile1 = 700;
+    for (let j = 0; j < 6; j++) {
+      square(xtile1, ytile1, 25);
+      xtile1 += 50;
+    }
+    ytile1 += 50;
+  }
+  ytile1 = 125;
+
+  for (let i = 0; i < 13; i++) {
+    let xtile2 = 725;
+    for (let j = 0; j < 6; j++) {
+      square(xtile2, ytile2, 25);
+      xtile2 += 50;
+    }
+    ytile2 += 50;
+  }
+  ytile2 = 150;
+
   // Welcome mat
   fill("brown");
   rect(575, 725, 100, 50);
-  
+
   // Ordering mat
-  rect(625, 200, 50, 200)
-  fill(0)
-  textSize(20)
-  text(`Welcome!`, 625, 755)
-  text(`O\nR\nD\nE\nR`, 650, 250)
-  
+  rect(625, 200, 50, 200);
+  fill(0);
+  textSize(20);
+  text(`Welcome!`, 625, 755);
+  text(`O\nR\nD\nE\nR`, 650, 250);
+
   // Counter separating kitchen and wall
   fill(params.wall);
   rect(675, 125, 25, 525);
   fill(50, 50, 255, 100);
   rect(675, 200, 25, 200);
-  
+
   // Business Information box on the side of the screen
   fill(255);
   rect(1025, 125, 250, 650);
-  fill(0)
-  text(`${params.name}\nManagement Info`, 1150, 150)
-  
-  // Stars
-  textSize(50)
-  text(`*****`, 1150, 230)
-  
-  // Box the covers stars to create an illusion of showing your rating
-  fill(255)
-  strokeWeight(0)
-  let ratings = 0
-  for(let i = 0; i < ratingList.length; i++){
-    ratings = ratings + ratingList[i]
-  }
-  ratings = round((ratings / ratingList.length)*10)/10
-  if(ratings > 5.1){
-    ratings = 5
-  }
-  let blocker = map(ratings, 0, 5, 5, 0)
-  rect(1220, 183, - 20 - (blocker*20), 30)
-  strokeWeight(1)
-  
-  // Text under the ratings
-  fill(0)
-  textSize(20)
-  text(`Rating = ${ratings}`, 1150, 240)
-  text(`Current Revenue = $${Revenue}`, 1150, 275)
-  text(`Current Profit = $${Profit}`, 1150, 300)
+  fill(0);
+  text(`${params.name}\nManagement Info`, 1150, 150);
 
-  // If drive through is active
+  // Stars
+  textSize(50);
+  text(`*****`, 1150, 230);
+
+  // Box that covers stars to create an illusion of showing your current rating
+  fill(255);
+  strokeWeight(0);
+  let ratings = 0;
+  for (let i = 0; i < ratingList.length; i++) {
+    ratings = ratings + ratingList[i];
+  }
+  ratings = round((ratings / ratingList.length) * 10) / 10;
+  if (ratings > 5.1) {
+    ratings = 5;
+  }
+  let blocker = map(ratings, 0, 5, 5, 0);
+  rect(1220, 183, -20 - blocker * 20, 30);
+  strokeWeight(1);
+
+  // Text under the rating stars
+  fill(0);
+  textSize(20);
+  text(`Rating = ${ratings}`, 1150, 240);
+  text(`Current Revenue = $${Revenue}`, 1150, 275);
+  text(`Current Profit = $${Profit}`, 1150, 300);
+
+  // If the drive through is active
   if (params.drivethru) {
-    // Road
+    // Road and yellow broken line
     fill("#899778");
     rect(0, 10, width, 95);
     fill("#eeff00");
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 20; i++) {
       rect(0 + i * 100, 55, 50, 10);
     }
-    // Window for service
-    fill(50, 50, 255, 100);
+    // Drive through window
+    fill(100, 100, 255, 100);
     rect(780, 105, 100, 20);
   }
 
-  
   // Displays tables if they exist
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].display();
@@ -209,15 +248,11 @@ function draw() {
     stoveList[i].display();
   }
 
-  // Displays ingredient 
+  // Displays ingredient table
   for (let i = 0; i < ingredientList.length; i++) {
     ingredientList[i].display();
   }
 
-
-   fill("white")
-  circle (100,500,20)//to visualize where the line is, doesn't do anything 
-  circle (500,500,20)// temp, to visualize where the chair is
   for (let i = 0; i < customers.length; i++){
     fill("red")
     customers[i].draw()
@@ -229,13 +264,24 @@ function draw() {
     customers[i].eatfood()
     customers[i].reposfood()
   }
+  
   movetosetchair(customers, chairList);
   for (let i = 0; i  < foods.length; i++){
+    fill("green")
     foods[i].draw()
   }
+  
    for (let i = 0; i < employeeList.length; i += 1){
     employeeList[i].draw()
-  employeeList[i].update()}
+  employeeList[i].update()
+  }
+
+  // Employee Salary payment calculation
+  if (millis() - employeePayTime > params.timePay * 1000) {
+    Profit = Profit - (params.workerPay * params.employees);
+    employeePayTime = millis();
+  }
+  
 }
 
 // Testing Features

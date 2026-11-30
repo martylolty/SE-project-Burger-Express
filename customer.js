@@ -70,6 +70,7 @@ lineup(list) {
     if (this.food !== null) {
       if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 5) {
         this.carrying = true;
+        getMoney();
       }
     }
   }
@@ -77,7 +78,6 @@ lineup(list) {
     if (this.carrying === true) {
       this.food.pos.x = this.pos.x;
       this.food.pos.y = this.pos.y - 25;
-      getMoney();
     }
   }
   moveback(){

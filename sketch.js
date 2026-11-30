@@ -49,8 +49,6 @@ let totalcustomers = 1;
 let groups = 0;
 let groupsize;
 
-//temps
-let ve;
 
 //id's / tracking
 let foodid = 0;
@@ -267,7 +265,6 @@ function draw() {
   
   movetosetchair(customers, chairList);
   for (let i = 0; i  < foods.length; i++){
-    fill("green")
     foods[i].draw()
   }
   

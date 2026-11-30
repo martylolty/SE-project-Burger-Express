@@ -266,6 +266,7 @@ function draw() {
   movetosetchair(customers, chairList);
   for (let i = 0; i  < foods.length; i++){
     foods[i].draw()
+    foods[i].eating()
   }
   
    for (let i = 0; i < employeeList.length; i += 1){

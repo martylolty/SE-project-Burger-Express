@@ -227,6 +227,8 @@ function draw() {
     customers[i].pickfood()
     customers[i].carryfood()
     customers[i].moveback()
+    customers[i].eatfood()
+    customers[i].reposfood()
   }
   movetosetchair(customers, chairList);
   for (let i = 0; i  < foods.length; i++){

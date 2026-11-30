@@ -24,8 +24,8 @@ class customer extends person {
     this.seated = false; 
     this.orderid = 0
   }
+  
   //parent has draw
-
 lineup(list) {
   if (this.ordered === false) {
     let waiting = [];
@@ -77,6 +77,7 @@ lineup(list) {
     if (this.carrying === true) {
       this.food.pos.x = this.pos.x;
       this.food.pos.y = this.pos.y - 25;
+      getMoney();
     }
   }
   moveback(){

@@ -94,15 +94,15 @@ lineup(list) {
       this.time = (millis() - this.starttime)/1000
     }
         if (this.time < 10) {
-      this.rating = 5;
+      ratingList.push(5);
     } else if (this.time < 20) {
-      this.rating = 4;
+      ratingList.push(4);
     } else if (this.time < 30) {
-      this.rating = 3;
+      ratingList.push(3);
     } else if (this.time < 40) {
-      this.rating = 2;
+      ratingList.push(2);
     } else {
-      this.rating = 1;
+      ratingList.push(1);
     }
   }
   leavestore() {}

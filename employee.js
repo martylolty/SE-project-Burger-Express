@@ -2,9 +2,9 @@ class Employee extends person {
   constructor(posx, posy, empNumber) {
     super(posx, posy);
     this.pos = createVector(posx, posy);
+    this.radius = 10;
     this.wanderTarget = this.pickKitchenSpot();
     this.color = color(0, 0, 255);
-    this.radius = 10;
     this.time = millis();
     this.order = null;
     this.cookLength = 0;
@@ -13,17 +13,43 @@ class Employee extends person {
     this.state = "wandering";
     this.pauseTimer = 0;
     this.employeeNumber = empNumber
-    this.orderX = random(675,700)
-    this.orderY = random(200,400)
-    this.orders = []
+    this.orderX = 687.5
+    this.orderY = 230 + (empNumber - 1) * 30
     this.food = null
   }
   pickKitchenSpot() {
-    let x = random(715, 985);
-    let y = random(140, 760);
-    return createVector(x, y);
+    let spot = createVector(random(715, 875), random(140, 760))
+    while(!this.canMoveTo(spot.x,spot.y)){
+      spot = createVector(random(715, 875), random(140, 760))}
+    return spot
+  }
+  canMoveTo(x,y){
+    for (let stove of stoveList){
+      if (x > stove.location.x - 10 && x < stove.location.x + 70 && y > stove.location.y - 10 && y < stove.location.y + 70){
+        return false
+      }
+    }
+    return true;
   }
 
+  moveSafely(direction){
+    let tryX = this.pos.x + direction.x
+    let tryY = this.pos.y + direction.y
+
+    if (this.canMoveTo(tryX, tryY)){
+      this.pos.add(direction)
+    }
+    else if (this.canMoveTo(tryX,this.pos.y))
+    {
+      this.pos.x = tryX
+    }
+
+     else if (this.canMoveTo(this.pos.x,tryY))
+    {
+      this.pos.y= tryY
+    }
+    
+  }
   wander() {
     if (this.order === null) {
       this.findOrder();}
@@ -53,7 +79,7 @@ class Employee extends person {
       let direction = p5.Vector.sub(this.wanderTarget, this.pos);
       direction.normalize();
       direction.mult(params.workerSpeed);
-      this.pos.add(direction);
+      this.moveSafely(direction);
     } else {
       this.pauseTimer = floor(random(120, 180));
     }
@@ -105,7 +131,10 @@ class Employee extends person {
         this.cookLength = 0;
         this.state = "wandering";
       }
-
+      if (this.order !== null){
+        this.order.assigned = false;
+        this.order = null
+      }
       if (this.ingredientTable != null){
         this.ingredientTable.taken = false;
         this.ingredientTable = null;
@@ -152,6 +181,10 @@ findClosestIngredientTable() {
     }return closest
 }
   getFood(ingredientTable){
+    if (ingredientTable === null){
+      this.state = "wandering"
+      return
+    }
     let distance = dist(
       this.pos.x,
       this.pos.y,
@@ -165,7 +198,7 @@ findClosestIngredientTable() {
       );
       direction.normalize();
       direction.mult(params.workerSpeed);
-      this.pos.add(direction);
+      this.moveSafely(direction);
     } else {
       ingredientTable.used()
       this.stove = this.findClosestStove();
@@ -179,20 +212,21 @@ findClosestIngredientTable() {
     }
   }
   moveToStove(stove) {
+    let target = createVector(stove.location.x - 20, stove.location.y + 30)
     let distance = dist(
       this.pos.x,
       this.pos.y,
-      stove.location.x,
-      stove.location.y
+      target.x,
+      target.y
     );
     if (distance > 5) {
       let direction = createVector(
-        stove.location.x - this.pos.x,
-        stove.location.y - this.pos.y
+        target.x - this.pos.x,
+        target.y - this.pos.y
       );
       direction.normalize();
       direction.mult(params.workerSpeed);
-      this.pos.add(direction);
+      this.moveSafely(direction);
     } else {
       this.state = "cooking";
     }
@@ -246,7 +280,7 @@ findClosestIngredientTable() {
       );
       direction.normalize();
       direction.mult(params.workerSpeed);
-      this.pos.add(direction);}
+      this.moveSafely(direction);}
     else{
       this.state = "wandering"
       this.food = null
@@ -256,6 +290,7 @@ findClosestIngredientTable() {
     
   }
 }
+
 
 
 

@@ -2,8 +2,27 @@ class food1 {
   constructor(posx,posy,id) {
     this.pos = createVector(posx, posy,id);
     this.id = id
+    this.eat = false
+    this.ready = false
+    this.fulleaten = false
+    this.alpha = 200
   }
   draw(){
-    circle(this.pos.x,this.pos.y,20)
+    if(this.pos.x <= 720){
+      this.ready = true
+    }
+    if(this.fulleaten === false){
+        fill(0, 128, 0,this.alpha)
+        circle(this.pos.x,this.pos.y,20)
+
+    }
+  }
+  eating(){
+    if(this.eat=== true){
+      this.alpha = lerp(this.alpha, 0,0.01)
+    }
+    if(this.alpha < 1 ){
+      this.fulleaten = true
+    }
   }
 }

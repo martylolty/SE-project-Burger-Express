@@ -218,7 +218,6 @@ function draw() {
    fill("white")
   circle (100,500,20)//to visualize where the line is, doesn't do anything 
   circle (500,500,20)// temp, to visualize where the chair is
-  fill("green")
   for (let i = 0; i < customers.length; i++){
     fill("red")
     customers[i].draw()
@@ -232,7 +231,6 @@ function draw() {
   }
   movetosetchair(customers, chairList);
   for (let i = 0; i  < foods.length; i++){
-    fill("green")
     foods[i].draw()
   }
    for (let i = 0; i < employeeList.length; i += 1){

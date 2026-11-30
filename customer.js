@@ -94,17 +94,6 @@ class customer extends person {
     }
   }
 
-  eatfood() {
-    if ( this.carrying === true && this.food !== null && dist(this.pos.x, this.pos.y, this.savechair.x, this.savechair.y) < 5 && this.seated === true) {
-      this.food.eat = true;
-    }
-  }
-  eatingfood(){
-    if(this.food.eat === true){
-      fill("red")
-      this.food
-    }
-  }
   patience() {
     if (this.seated === true && this.timerstarted === false) {
       this.starttime = millis();
@@ -140,9 +129,24 @@ class customer extends person {
         }
         if (this.chair === 4) {
           this.food.pos.y = this.pos.y + 5;
-          this.food.pos.x = this.pos.x+ 30
+          this.food.pos.x = this.pos.x + 30;
         }
       }
+    }
+  }
+  eatfood() {
+    if (
+      this.carrying === true &&
+      this.food !== null &&
+      dist(this.pos.x, this.pos.y, this.savechair.x, this.savechair.y) < 5 &&
+      this.seated === true
+    ) {
+      this.food.eat = true;
+    }
+  }
+  eatingfood() {
+    if (this.food.eat === true) {
+      this.food.fullyeaten = true;
     }
   }
 }

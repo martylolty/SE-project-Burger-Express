@@ -238,69 +238,6 @@ function draw() {
   employeeList[i].update()}
 }
 
-function spawngroups(){
-  groupsize =  int(random(1,params.chairs + 1))
-  if (groupsize + customers.length > totalcustomers){
-    groupsize = totalcustomers - customers.length ;
-  }
-    for (let i = 0; i < groupsize; i++){
-      //speed is temp for testing
-      customers.push(new customer(700 ,700,5,groups,customerid))
-      customerid = customerid  + 1
-    }
-  groups = groups + 1 
-}
-function createfood(cstmr){
-  ftemp = new food1(300,300,cstmr.id)
-  foods.push(ftemp)
-}
-function setchairid(listchair) {
-  for (let a = 1; a <= tableList.length; a++) {
-    chairid = 1;
-    for (let i = 0; i < listchair.length; i++) {
-      if (a === listchair[i].group) {
-        if (chairid <= params.chairs) {
-          listchair[i].id = chairid;
-          chairid = chairid + 1;
-        } else {
-          listchair[i].id = 0;
-        }
-      }
-    }
-  }
-}
-function settablechairid(listc) {
-  for (let a = 0; a < groups; a++) {
-    groupmembers = [];
-    chairtracker = 1;
-    for (let i = 0; i < listc.length; i++) {
-      if (listc[i].group === a) {
-        groupmembers.push(listc[i]);
-      }
-    }
-    for (let x = 0; x < groupmembers.length; x++) {
-      groupmembers[x].table = tabletracker;
-      groupmembers[x].chair = chairtracker;
-      chairtracker = chairtracker + 1;
-    }
-
-    tabletracker = tabletracker + 1;
-  }
-}
-function movetosetchair(customers, listchair) {
-  for (let i = 0; i < customers.length; i++) {
-    for (let a = 0; a < listchair.length; a++) {
-      if (customers[i].table === listchair[a].group && customers[i].chair === listchair[a].id) {
-        customers[i].movetochair(listchair[a].getposition());
-      }
-    }
-  }
-}
-
-function getMoney() {
-  Profit = Profit + 50;
-  Revenue = Revenue + 50;
-}
 // Testing Features
 function keyPressed() {
   if (key === "q") {

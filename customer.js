@@ -24,6 +24,7 @@ class customer extends person {
     this.starttime = 0;
     this.rating = 0;
     this.timerstarted = false;
+    this.hasRated = false;
   }
   //parent has draw
 
@@ -65,11 +66,14 @@ class customer extends person {
     if (this.carrying === false && this.seated === true) {
       for (let i = 0; i < listf.length; i++) {
         if (listf[i].id === this.id) {
+          
           this.food = listf[i];
+          
           if (this.food.ready === true) {
             this.destination = this.food.pos;
             super.movement();
           }
+          break;
         }
       }
     }
@@ -103,18 +107,26 @@ class customer extends person {
     if (this.timerstarted === true && this.carrying === true) {
       this.time = (millis() - this.starttime) / 1000;
     }
+    
+    let patienceRating;
+    if (this.carrying === true && this.hasRated === false){
+    
     if (this.time < 10) {
-      ratingList.push(5);
+      patienceRating = 5
     } else if (this.time < 20) {
-      ratingList.push(4);
+       patienceRating = 4
     } else if (this.time < 30) {
-      ratingList.push(3);
+      patienceRating = 3
     } else if (this.time < 40) {
-      ratingList.push(2);
+       patienceRating = 2
     } else {
-      ratingList.push(1);
+       patienceRating = 1
     }
-  }
+    let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5)
+    this.rating = round((patienceRating + qualityRating) / 2)
+    ratingList.push(this.rating)
+    this.hasRated = true
+  }}
   reposfood() {
     if (this.savechair !== null && this.food !== null) {
       if (this.food.eat === true) {
@@ -149,5 +161,7 @@ class customer extends person {
     if (this.food.eat === true) {
       this.food.fullyeaten = true;
     }
+  }
+}
   }
 }

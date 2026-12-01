@@ -16,6 +16,7 @@ class Employee extends person {
     this.orderX = 687.5
     this.orderY = 230 + (empNumber - 1) * 30
     this.food = null
+    this.ingredientsCollected = false;
   }
   pickKitchenSpot() {
     let spot = createVector(random(715, 875), random(140, 760))
@@ -124,7 +125,8 @@ class Employee extends person {
       this.exist = true;
     } else {
       this.exist = false;
-
+      this.ingredientsCollected = false
+     
       if (this.stove != null) {
         this.stove.taken = false;
         this.stove = null;
@@ -200,8 +202,11 @@ findClosestIngredientTable() {
       direction.mult(params.workerSpeed);
       this.moveSafely(direction);
     } else {
-      ingredientTable.used()
       this.stove = this.findClosestStove();
+      if (!this.ingredientsCollected && this.stove != null){
+      ingredientTable.used()
+      this.ingredientsCollected = true
+      }
       if (this.stove != null) {
         this.ingredientTable.taken = false
         this.ingredientTable = null
@@ -236,6 +241,10 @@ findClosestIngredientTable() {
   makeFood() {
     
         if (this.stove === null || !this.stove.exist){
+        if (this.stove !== null){
+          this.stove.taken = false
+          this.stove = null
+        }
         this.state = "wandering"
           return
     }
@@ -255,7 +264,6 @@ findClosestIngredientTable() {
       this.stove.taken = false;
       this.time = millis();
       this.cookLength = 0;
-     
     }
 
 
@@ -285,12 +293,10 @@ findClosestIngredientTable() {
       this.state = "wandering"
       this.food = null
       this.order = null
+      this.ingredientsCollected = false
+
     }
 
     
   }
 }
-
-
-
-

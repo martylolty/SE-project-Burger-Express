@@ -5,7 +5,7 @@ class food1 {
     this.eat = false;
     this.ready = false;
     this.fulleaten = false;
-    this.alpha = 200;
+    this.alpha = 300;
   }
   draw() {
     push();
@@ -27,7 +27,7 @@ class food1 {
     if (this.eat === true) {
       this.alpha = lerp(this.alpha, 0, 0.01);
     }
-    if (this.alpha < 1) {
+    if (this.alpha < 10) {
       this.fulleaten = true;
     }
   }

@@ -58,6 +58,5 @@ function movetosetchair(customers, listchair) {
 }
 
 function getMoney() {
-  Profit = Profit + params.priceFood;
   Revenue = Revenue + params.priceFood;
 }

@@ -17,6 +17,7 @@ let tableSpace;
 
 // Money and tracking of other things
 let Revenue = 0;
+let Expenses = 0;
 let Profit = 0;
 let ratingList = [1];
 let employeePayTime = 0;
@@ -45,7 +46,7 @@ let ftemp;
 let customers = [];
 
 //all customers go to one table for now
-let totalcustomers = 1;
+let totalcustomers = 6;
 let groups = 0;
 let groupsize;
 
@@ -128,6 +129,7 @@ function setup() {
 }
 
 function draw() {
+  Profit = Revenue - Expenses
  // Restaurant Designs
 
   // Outside grass
@@ -215,7 +217,8 @@ function draw() {
   textSize(20);
   text(`Rating = ${ratings}`, 1150, 240);
   text(`Current Revenue = $${Revenue}`, 1150, 275);
-  text(`Current Profit = $${Profit}`, 1150, 300);
+  text(`Current Expenses = $${Expenses}`, 1150, 300);
+  text(`Current Profit = $${Profit}`, 1150, 325);
 
   // If the drive through is active
   if (params.drivethru) {
@@ -276,7 +279,8 @@ function draw() {
 
   // Employee Salary payment calculation
   if (millis() - employeePayTime > params.timePay * 1000) {
-    Profit = Profit - (params.workerPay * params.employees);
+    Expenses += params.workerPay * params.employees
+   
     employeePayTime = millis();
   }
   

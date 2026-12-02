@@ -19,8 +19,16 @@ let tableSpace;
 let Revenue = 0;
 let Expenses = 0;
 let Profit = 0;
-let ratingList = [];
+let ratingList = [1];
 let employeePayTime = 0;
+
+let reviewList = []
+
+let star1 = ["Food took way too long! Will not come again! *", "Employees took way too long for the price. *", "Huuhhhhhh"]
+let star2 = ["Staff was nice, but the wait was too long **"]
+let star3 = ["Service was alright, and the food was good. Nothing outstanding. ***"]
+let star4 = ["The food was good, and the service was nice! ****"]
+let star5 = ["The service was so quick! The food was also good! *****"]
 
 // GUI
 const gui = new lil.GUI();
@@ -38,6 +46,15 @@ const params = {
   recipe: 1,
   workerPay: 17,
   timePay: 60,
+  
+  demo1: function demo1(){
+    layout1()
+  },
+
+  demo2: function demo2(){
+    layout2()
+  }
+  
 };
 
 //customer variables
@@ -46,7 +63,7 @@ let ftemp;
 let customers = [];
 
 //all customers go to one table for now
-let totalcustomers = 6;
+let totalcustomers = 8;
 let groups = 0;
 let groupsize;
 
@@ -82,6 +99,11 @@ function setup() {
   manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed");
   manage.add(params, "recipe", 1, 5, 1).name("Ingredients to Make Food");
   manage.add(params, "drivethru").name("Drive-Through");
+  
+  let demos = gui.addFolder("Demo Restaurants")
+  demos.add(params, "demo1").name("Burger Express");
+  demos.add(params, "demo2").name("Mc Donalds");
+  
 
   // Create tables
   for (let j = 0; j < 3; j++) {
@@ -204,8 +226,7 @@ function draw() {
   for (let i = 0; i < ratingList.length; i++) {
     ratings = ratings + ratingList[i];
   }
-  if (ratingList.length > 0){
-  ratings = round((ratings / ratingList.length) * 10) / 10;}
+  ratings = round((ratings / ratingList.length) * 10) / 10;
   if (ratings > 5.1) {
     ratings = 5;
   }
@@ -261,7 +282,6 @@ function draw() {
     customers[i].lineup(customers)
     customers[i].lfmyfood(foods)
     customers[i].pickfood()
-    customers[i].patience()
     customers[i].carryfood()
     customers[i].moveback()
     customers[i].eatfood()
@@ -279,6 +299,11 @@ function draw() {
   employeeList[i].update()
   }
 
+    for(let i = 0; i < reviewList.length; i += 1){
+      reviewList[i].display()
+    }
+  
+
   // Employee Salary payment calculation
   if (millis() - employeePayTime > params.timePay * 1000) {
     Expenses += params.workerPay * params.employees
@@ -291,10 +316,10 @@ function draw() {
 // Testing Features
 function keyPressed() {
   if (key === "q") {
-    ratingList.push(5);
+    review(5);
   }
   if (key === "w") {
-    ratingList.push(1);
+    review(1);
   }
   if (key === "a") {
     getMoney();
@@ -302,4 +327,8 @@ function keyPressed() {
   if (key === "s") {
     Profit = Profit - 50;
   }
+}
+
+function mousePressed(){
+  print(mouseX, mouseY)
 }

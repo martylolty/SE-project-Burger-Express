@@ -358,6 +358,7 @@ function draw() {
     customers[i].lineup(customers);
     customers[i].lfmyfood(foods);
     customers[i].pickfood();
+    customers[i].patience();
     customers[i].carryfood();
     customers[i].moveback();
     customers[i].eatfood();

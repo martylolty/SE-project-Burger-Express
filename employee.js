@@ -298,7 +298,18 @@ findClosestIngredientTable() {
       this.ingredientsCollected = false
 
     }
-
-    
+  }
+    clearOrder(){
+    this.wanderTarget = this.pickKitchenSpot();
+    this.color = color(0, 0, 255);
+    this.time = millis();
+    this.order = null;
+    this.cookLength = 0;
+    this.stove = null;
+    this.ingredientTable = null;
+    this.state = "wandering";
+    this.pauseTimer = 0;
+    this.food = null
+    this.ingredientsCollected = false;
   }
 }

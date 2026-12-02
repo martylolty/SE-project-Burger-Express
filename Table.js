@@ -17,6 +17,7 @@ class table extends furniture {
     }
   }
   checktaken(listc){
+    this.pplhere = false;
     for(let i = 0; i < listc.length; i++){
       if(listc[i].table=== this.id){
         this.pplhere = true

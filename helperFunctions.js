@@ -104,3 +104,48 @@ function layout2() {
   params.workerPay = 17;
   params.timePay = 120;
 }
+
+function layout3(){
+  params.tables = 12;
+  params.chairs = 4;
+  params.stoves = 6;
+  params.name = "Money Meals";
+  params.wall = "#ffdd00";
+  params.priceFood = 20;
+  params.drivethru = true;
+  params.employees = 6;
+  params.workerSpeed = 3;
+  params.recipe = 5;
+  params.workerPay = 20;
+  params.timePay = 180;
+}
+
+function layout4(){
+  params.tables = 1;
+  params.chairs = 1;
+  params.stoves = 1;
+  params.name = "Money Meals";
+  params.wall = "#00ff4c";
+  params.priceFood = 20;
+  params.drivethru = false;
+  params.employees = 1;
+  params.workerSpeed = 1;
+  params.recipe = 1;
+  params.workerPay = 17;
+  params.timePay = 180;
+}
+
+function layout5(){
+  params.tables = 12;
+  params.chairs = 4;
+  params.stoves = 6;
+  params.name = "Happy Hills Inc.";
+  params.wall = "#2b00ff";
+  params.priceFood = 20;
+  params.drivethru = false;
+  params.employees = 1;
+  params.workerSpeed = 1;
+  params.recipe = 5;
+  params.workerPay = 100;
+  params.timePay = 240;
+}

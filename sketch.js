@@ -5,7 +5,31 @@ let tableList = [];
 let chairList = [];
 let stoveList = [];
 let ingredientList = [];
+
+// Employee Variables
 let employeeList = [];
+
+//customer variables
+let foods = [];
+let ftemp;
+let customers = [];
+
+//all customers go to one table for now
+let totalcustomers = 8;
+let groups = 0;
+let groupsize;
+let spawnInterval = 25;
+let lastSpawnTime = 0;
+
+//id's / tracking
+let foodid = 0;
+let customerid = 0;
+let tableid = 0;
+let chairid;
+let groupmembers = [];
+let tabletracker = 1;
+let chairtracker = 1;
+
 
 // Variables used to create designs
 let xtile1,
@@ -22,7 +46,9 @@ let Profit = 0;
 let ratingList = [1]; // Stars with a rating of 1 to not let the first review skew the whole rating system, many other review sites do the same sometimes
 let employeePayTime = 0;
 let countI = 0;
-let reviewList = []
+let reviewList = [];
+let rushHour = 1;
+let dayShift = 1
 
 let star1 = [
   "Food took way too long! Will not come again! *",
@@ -75,23 +101,23 @@ const params = {
   recipe: 1,
   workerPay: 17,
   timePay: 60,
-
-  rushHour: function rushHour() {
-    // Placeholder to spawn more customers on demand with this function
-  },
+  dayTime: true,
+  rushHour: false,
 
   clear: function clearCustomers() {
-    // Needs customers to be spawned to check if line of code is actually working (It doesn't probably)
-    customers = [];
+    // Empty list for now since I have no idea how to do this
+    customers = []
+    
+    // for (let i = 0; i < customers.length; i++) {
+    //   customers[i].forceFinish();
+    //   customers[i].finishedeating(customers);
+    // }
+    
     for (let i = 0; i < employeeList.length; i++) {
       employeeList[i].clearOrder();
     }
-    for (let i = 0; i < tableList.length; i++) {
-      tableList[i].clearSpot();
-    }
-    for (let i = 0; i < chairList.length; i++) {
-      chairList[i].clearSpot();
-    }
+
+    foods = [];
   },
 
   demo1: function demo1() {
@@ -115,26 +141,6 @@ const params = {
   },
 };
 
-//customer variables
-let foods = [];
-let ftemp;
-let customers = [];
-
-//all customers go to one table for now
-let totalcustomers = 8;
-let groups = 0;
-let groupsize;
-let spawnInterval = 2000
-let lastSpawnTime = 0
-//id's / tracking
-let foodid = 0;
-let customerid = 0;
-let tableid = 0;
-let chairid;
-let groupmembers = [];
-let tabletracker = 1;
-let chairtracker = 1;
-
 function setup() {
   createCanvas(1600, 800);
   // Furniture
@@ -146,7 +152,8 @@ function setup() {
   // Random customization
   let custom = gui.addFolder("Customization");
   custom.add(params, "name").name("Business Name");
-  custom.addColor(params, "wall").name("Wall colour");
+  custom.add(params, "dayTime").name("Day Time");
+  custom.addColor(params, "wall").name("Wall Colour");
 
   // GUI changes that have impact on business
   let manage = gui.addFolder("Management Decisions");
@@ -159,14 +166,13 @@ function setup() {
   manage.add(params, "drivethru").name("Drive-Through");
   manage.add(params, "rushHour").name("Rush Hour");
   manage.add(params, "clear").name("Close");
-  
+
   let demos = gui.addFolder("Demo Restaurants");
   demos.add(params, "demo1").name("Burger Express");
   demos.add(params, "demo2").name("Mc Donalds");
   demos.add(params, "demo3").name("Full Values");
   demos.add(params, "demo4").name("Minty Restaurant");
   demos.add(params, "demo5").name("Overwhelmed Operations");
-  
 
   // Create tables
   for (let j = 0; j < 3; j++) {
@@ -175,7 +181,7 @@ function setup() {
       tableCount++;
       tableid = tableCount;
       tableList.push(
-        new table(createVector(100 + column, tableSpace), tableCount,tableid)
+        new table(createVector(100 + column, tableSpace), tableCount, tableid)
       );
       tableSpace += 150;
     }
@@ -201,20 +207,22 @@ function setup() {
   }
 
   // Creates Employees
-   for (let i = 0; i < 6; i += 1){
-    employeeList.push(new Employee(random(700,1020),random(300,800), i + 1))}
-
-  
-
+  for (let i = 0; i < 6; i += 1) {
+    employeeList.push(new Employee(random(700, 1020), random(300, 800), i + 1));
+  }
 }
 
 function draw() {
-  Profit = Revenue - Expenses
- // Restaurant Designs
+  Profit = Revenue - Expenses;
+  // Restaurant Designs
 
   // Outside grass
   textAlign(CENTER);
-  background("#BCFF64");
+  if(params.dayTime){
+      background("#BCFF64");
+  }else{
+      background("#93c157");
+  }
 
   // Walls of business
   fill(params.wall);
@@ -293,11 +301,11 @@ function draw() {
   strokeWeight(1);
 
   // Calculation for ingredients left for existing stations
-  let countI=0
-  for(let i = 0; i < params.recipe; i++){
-    countI += ingredientList[i].count()
+  let countI = 0;
+  for (let i = 0; i < params.recipe; i++) {
+    countI += ingredientList[i].count();
   }
-  
+
   // Text under the rating stars
   fill(0);
   textSize(20);
@@ -344,52 +352,73 @@ function draw() {
     ingredientList[i].display();
   }
 
-  for (let i = 0; i < customers.length; i++){
-    fill("red")
-    customers[i].draw()
-    customers[i].lineup(customers)
-    customers[i].lfmyfood(foods)
-    customers[i].pickfood()
-    customers[i].patience()
-    customers[i].carryfood()
-    customers[i].moveback()
-    customers[i].eatfood()
-    customers[i].reposfood()
-    customers[i].finishedeating(customers)
+  for (let i = 0; i < customers.length; i++) {
+    fill("red");
+    customers[i].draw();
+    customers[i].lineup(customers);
+    customers[i].lfmyfood(foods);
+    customers[i].pickfood();
+    customers[i].carryfood();
+    customers[i].moveback();
+    customers[i].eatfood();
+    customers[i].reposfood();
+    customers[i].finishedeating(customers);
     customers[i].checkchairs(customers,chairList)
   }
   
   movetosetchair(customers, chairList);
-    for(let i = 0; i < tableList.length; i++){
-    tableList[i].checktaken(customers)
-  }
-  for (let i = 0; i  < foods.length; i++){
-    foods[i].draw()
-    foods[i].eating()
+  
+  for (let i = 0; i < tableList.length; i++) {
+    tableList[i].checktaken(customers);
   }
   
-   for (let i = 0; i < employeeList.length; i += 1){
-    employeeList[i].draw()
-  employeeList[i].update()
+  for (let i = 0; i < foods.length; i++) {
+    foods[i].draw();
+    foods[i].eating();
   }
 
-    for(let i = 0; i < reviewList.length; i += 1){
-      reviewList[i].display()
-    }
-  
+  for (let i = 0; i < employeeList.length; i += 1) {
+    employeeList[i].draw();
+    employeeList[i].update();
+  }
+
+  for (let i = 0; i < reviewList.length; i += 1) {
+    reviewList[i].display();
+  }
 
   // Employee Salary payment calculation
   if (millis() - employeePayTime > params.timePay * 1000) {
-    Expenses += params.workerPay * params.employees
-   
+    Expenses += params.workerPay * params.employees;
+
     employeePayTime = millis();
   }
-  if (millis() - lastSpawnTime > spawnInterval)
- { if( customers.length < totalcustomers)
- {spawngroups()
-  settablechairid(customers);
-  lastSpawnTime = millis()
-}}
+
+  // Customers coming in intervals
+  let sRating = map(ratings, 1, 5, 1, 2);
+  
+  if (params.rushHour) {
+    rushHour = 1;
+  } else {
+    rushHour = 2;
+  }
+
+  if (params.dayTime) {
+    rushHour = 0;
+  } else {
+    rushHour = 1;
+  }
+  
+  if (
+    millis() - lastSpawnTime >
+    (spawnInterval * 1000) / ((ratings * rushHour) + dayShift)
+  ) {
+    totalcustomers += 1;
+    if (customers.length < totalcustomers) {
+      spawngroups();
+      settablechairid(customers);
+      lastSpawnTime = millis();
+    }
+  }
 }
 
 // Testing Features
@@ -408,6 +437,6 @@ function keyPressed() {
   }
 }
 
-function mousePressed(){
-  print(mouseX, mouseY)
+function mousePressed() {
+  print(mouseX, mouseY);
 }

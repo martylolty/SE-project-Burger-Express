@@ -19,9 +19,9 @@ let tableSpace;
 let Revenue = 0;
 let Expenses = 0;
 let Profit = 0;
-let ratingList = [1];
+let ratingList = [1]; // Stars with a rating of 1 to not let the first review skew the whole rating system, many other review sites do the same sometimes
 let employeePayTime = 0;
-
+let countI = 0;
 let reviewList = []
 
 let star1 = [
@@ -44,13 +44,13 @@ let star3 = [
   "Service was alright, and the food was good. Nothing outstanding. ***",
   "Average experience at a fast food chain sums up the experience. ***",
   "Didn't feel like I got scammed, so I might come back. ***",
-  `I didn't wait "too" long for food, but food was kinda bad for price. I guess that should be expected for a fast food restaurant. ***`,
+  `I didn't wait "too" long for food, but the food was kinda bad for the price. I guess that should be expected for a fast food restaurant. ***`,
 ];
 
 let star4 = [
   "The food was good, and the service was nice! ****",
   "I liked the quickness of service and food quality. ****",
-  "I felt the service and food was nice for a fast food restaurant. ****",
+  "I felt the service and food were nice for a fast food restaurant. ****",
 ];
 
 let star5 = [
@@ -125,7 +125,6 @@ let totalcustomers = 8;
 let groups = 0;
 let groupsize;
 
-
 //id's / tracking
 let foodid = 0;
 let customerid = 0;
@@ -182,7 +181,7 @@ function setup() {
     column += 175;
   }
 
-  // Create chairs for each table, assigns chairs with a number 1, 2, 3, 4 which then means, top, right, bottom, left of the table
+  // Create chairs for each table, assigning chairs with a number 1, 2, 3, 4 which then means, top, right, bottom, left of the table
   for (let column = 1; column < 5; column++) {
     for (let i = 0; i < tableList.length; i += 1) {
       chairList.push(new chair(column, tableList[i]));
@@ -295,13 +294,22 @@ function draw() {
   rect(1220, 183, -20 - blocker * 20, 30);
   strokeWeight(1);
 
+  // Calculation for ingredients left for existing stations
+  let countI=0
+  for(let i = 0; i < params.recipe; i++){
+    countI += ingredientList[i].count()
+  }
+  
   // Text under the rating stars
   fill(0);
   textSize(20);
   text(`Rating = ${ratings}`, 1150, 240);
-  text(`Current Revenue = $${Revenue}`, 1150, 275);
-  text(`Current Expenses = $${Expenses}`, 1150, 300);
-  text(`Current Profit = $${Profit}`, 1150, 325);
+  text(`Current Reviews = ${reviewList.length}`, 1150, 275);
+  text(`Current Revenue = $${Revenue}`, 1150, 300);
+  text(`Current Expenses = $${Expenses}`, 1150, 325);
+  text(`Current Profit = $${Profit}`, 1150, 350);
+  text(`Current Customers = ${customers.length}`, 1150, 375);
+  text(`Current Ingredients = ${countI}`, 1150, 400);
 
   // If the drive through is active
   if (params.drivethru) {

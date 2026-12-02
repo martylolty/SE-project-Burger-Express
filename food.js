@@ -6,6 +6,7 @@ class food1 {
     this.ready = false;
     this.fulleaten = false;
     this.alpha = 300;
+    this.foodQuality = 100;
   }
   draw() {
     push();

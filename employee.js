@@ -260,6 +260,8 @@ findClosestIngredientTable() {
     if (this.cookLength >= 30) {
       this.food = new food1(this.pos.x,this.pos.y,this.order.id)
     foods.push(this.food)
+      this.food.foodQuality = 100 - (params.workerSpeed) * round(random(2,12));
+      console.log(this.food.foodQuality)
       this.state = "complete";
       this.stove.taken = false;
       this.time = millis();

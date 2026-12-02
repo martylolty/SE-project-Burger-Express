@@ -7,8 +7,8 @@ class ReviewC {
     this.x = x;
     this.y = y;
 
-    this.maxX = dist(this.x, this.y, width, this.y);
-    this.maxY = dist(this.x, this.y, this.x, height);
+    this.maxX = dist(this.x, this.y, 1275, this.y);
+    this.maxY = dist(this.x, this.y, this.x, 750);
 
     if (this.star == 1) {
       ratingList.push(1);
@@ -29,6 +29,7 @@ class ReviewC {
   }
 
   display() {
+    textSize(12)
     textAlign(LEFT);
     fill(0, 0, 0, this.transparency);
     text(this.comment, this.x, this.y, this.maxX, this.maxY);

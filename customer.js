@@ -93,7 +93,7 @@ class customer extends person {
     }
   }
   moveback() {
-    if (this.seated === true && this.carrying === true) {
+    if (this.seated === true && this.carrying === true&& this.food !== null && this.food.eat === false) {
       this.destination = this.savechair;
       super.movement();
     }

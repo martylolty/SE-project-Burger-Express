@@ -360,6 +360,9 @@ function draw() {
   }
   
   movetosetchair(customers, chairList);
+    for(let i = 0; i < tableList.length; i++){
+    tableList[i].checktaken(customers)
+  }
   for (let i = 0; i  < foods.length; i++){
     foods[i].draw()
     foods[i].eating()

@@ -4,7 +4,6 @@ class ingredient extends furniture{
     this.location = l
     this.recipeID = tn
     this.ingredients = 10
-
   }
 
   display(){
@@ -21,10 +20,14 @@ class ingredient extends furniture{
 
   used(){
     this.ingredients = this.ingredients - 1
-    print(this.ingredients)
     if(this.ingredients < 1){
         Expenses += 50
       this.ingredients = 10
     }
   }
+
+  count(){
+    return this.ingredients
+  }
+  
 }

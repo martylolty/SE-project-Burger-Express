@@ -162,6 +162,17 @@ class customer extends person {
       this.food.fullyeaten = true;
     }
   }
-}
+finishedeating(listc) {
+  if (this.food !== null) {
+    if (this.food.fulleaten === true) {
+      this.destination = createVector(700, 710);
+      super.movement();
+      if (dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5) {
+        //for(let i = 0; i < listc.length; i++){if(listc[i].id === i){listc[i] = null}}} the splicing might must things up, if so switch to this
+          listc.splice(listc.indexOf(this), 1);
+    }
   }
+}
+}
+}
 }

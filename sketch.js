@@ -19,7 +19,7 @@ let tableSpace;
 let Revenue = 0;
 let Expenses = 0;
 let Profit = 0;
-let ratingList = [1];
+let ratingList = [];
 let employeePayTime = 0;
 
 // GUI
@@ -204,7 +204,8 @@ function draw() {
   for (let i = 0; i < ratingList.length; i++) {
     ratings = ratings + ratingList[i];
   }
-  ratings = round((ratings / ratingList.length) * 10) / 10;
+  if (ratingList.length > 0){
+  ratings = round((ratings / ratingList.length) * 10) / 10;}
   if (ratings > 5.1) {
     ratings = 5;
   }
@@ -260,6 +261,7 @@ function draw() {
     customers[i].lineup(customers)
     customers[i].lfmyfood(foods)
     customers[i].pickfood()
+    customers[i].patience()
     customers[i].carryfood()
     customers[i].moveback()
     customers[i].eatfood()

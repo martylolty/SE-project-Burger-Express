@@ -7,8 +7,8 @@ class ReviewC {
     this.x = x;
     this.y = y;
 
-    this.maxX = dist(this.x, this.y, 1275, this.y);
-    this.maxY = dist(this.x, this.y, this.x, 750);
+    this.maxX = 1275 - this.x
+    this.maxY = 775 - this.y
 
     if (this.star == 1) {
       ratingList.push(1);

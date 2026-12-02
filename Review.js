@@ -31,7 +31,7 @@ class ReviewC {
   display() {
     textAlign(LEFT);
     fill(0, 0, 0, this.transparency);
-    text(this.comment, this.x, this.y);
+    text(this.comment, this.x, this.y, this.maxX, this.maxY);
     if (this.fadeIn) {
       this.transparency += 1.5;
       if (this.transparency > 256) {

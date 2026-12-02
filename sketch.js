@@ -124,7 +124,8 @@ let customers = [];
 let totalcustomers = 8;
 let groups = 0;
 let groupsize;
-
+let spawnInterval = 2000
+let lastSpawnTime = 0
 //id's / tracking
 let foodid = 0;
 let customerid = 0;
@@ -384,7 +385,12 @@ function draw() {
    
     employeePayTime = millis();
   }
-  
+  if (millis() - lastSpawnTime > spawnInterval)
+ { if( customers.length < totalcustomers)
+ {spawngroups()
+  settablechairid(customers);
+  lastSpawnTime = millis()
+}}
 }
 
 // Testing Features

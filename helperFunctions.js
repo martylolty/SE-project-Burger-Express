@@ -72,7 +72,7 @@ function getMoney() {
 }
 
 function review(num) {
-  reviewList.push(new ReviewC(num, 1035, random(350, 750)));
+  reviewList.push(new ReviewC(num, 1035, random(425, 700)));
 }
 
 function layout1() {

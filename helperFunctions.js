@@ -38,10 +38,12 @@ function settablechairid(listc) {
         groupmembers.push(listc[i]);
       }
     }
+    if(a < params.tables){
     for (let x = 0; x < groupmembers.length; x++) {
       groupmembers[x].table = tabletracker;
       groupmembers[x].chair = chairtracker;
       chairtracker = chairtracker + 1;
+    }
     }
 
     tabletracker = tabletracker + 1;

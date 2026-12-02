@@ -159,7 +159,7 @@ class customer extends person {
   }
   eatingfood() {
     if (this.food.eat === true) {
-      this.food.fullyeaten = true;
+      this.food.fulleaten = true;
     }
   }
 finishedeating(listc) {

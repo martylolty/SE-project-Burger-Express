@@ -146,8 +146,6 @@ function setup() {
   while (customers.length < totalcustomers){
     spawngroups()
   }  
-  settablechairid(customers);
-
 }
 
 function draw() {
@@ -260,6 +258,7 @@ function draw() {
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].display();
   }
+  settablechairid(customers);
 
   // Displays chairs if they exist
   for (let i = 0; i < chairList.length; i++) {

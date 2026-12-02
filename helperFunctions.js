@@ -14,17 +14,24 @@ function createfood(cstmr) {
   ftemp = new food1(300, 300, cstmr.id);
   foods.push(ftemp);
 }
-function setchairid(listchair) {
-  for (let a = 1; a <= tableList.length; a++) {
-    chairid = 1;
-    for (let i = 0; i < listchair.length; i++) {
-      if (a === listchair[i].group) {
-        if (chairid <= params.chairs) {
-          listchair[i].id = chairid;
-          chairid = chairid + 1;
-        } else {
-          listchair[i].id = 0;
+function settablechairid(listc) {
+  for (let a = 0; a < groups; a++) {
+    groupmembers = [];
+    chairtracker = 1;
+    for (let i = 0; i < listc.length; i++) {
+      if (listc[i].group === a && listc[i].table === undefined) {
+        groupmembers.push(listc[i]);
+      }
+    }
+    for (let i = 0; i < tableList.length; i++) {
+      if (tableList[i].taken === false && tableList[i].exist === true) {
+        tableList[i].taken = true;
+        for (let x = 0; x < groupmembers.length; x++) {
+          groupmembers[x].table = tableList[i].id;
+          groupmembers[x].chair = chairtracker;
+          chairtracker = chairtracker + 1;
         }
+        break;
       }
     }
   }

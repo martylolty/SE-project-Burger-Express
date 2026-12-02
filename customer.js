@@ -25,6 +25,7 @@ class customer extends person {
     this.rating = 0;
     this.timerstarted = false;
     this.hasRated = false;
+    this.doesthechairactuallyexist = false 
   }
   //parent has draw
 
@@ -40,14 +41,7 @@ class customer extends person {
       this.destination.y = 300;
       this.destination.x = 650 - this.spot * 20;
       super.movement();
-      if (
-        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
-          2 &&
-        this.spot === 0 &&
-        this.table !== undefined &&
-        this.chair !== undefined &&
-        frameCount % 100 == 0
-      ) {
+      if ( dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.spot === 0 && this.table !== undefined && this.chair !== undefined) {
         this.ordered = true;
       }
     }
@@ -168,10 +162,29 @@ finishedeating(listc) {
       this.destination = createVector(700, 710);
       super.movement();
       if (dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5) {
-        //for(let i = 0; i < listc.length; i++){if(listc[i].id === i){listc[i] = null}}} the splicing might must things up, if so switch to this
           listc.splice(listc.indexOf(this), 1);
     }
   }
 }
+}
+checkchairs(custlist,chairlist){
+  this.doesthechairactuallyexist = false
+  if(this.table === undefined){
+    return 
+  }
+  for (let i = 0; i < chairlist.length; i++){
+    if (chairlist[i].group === this.table && chairlist[i].id === this.chair && chairlist[i].exist === true){
+      this.doesthechairactuallyexist = true
+      break
+    }
+  }
+  if (this.doesthechairactuallyexist === false ){
+    this.ordered = true
+    this.destination = createVector(700, 710)
+    super.movement();
+     if (dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5) {
+          custlist.splice(custlist.indexOf(this), 1);
+    }
+  }
 }
 }

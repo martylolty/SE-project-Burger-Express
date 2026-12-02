@@ -205,10 +205,7 @@ function setup() {
     employeeList.push(new Employee(random(700,1020),random(300,800), i + 1))}
 
   
-  // customer stuff
-  while (customers.length < totalcustomers){
-    spawngroups()
-  }  
+
 }
 
 function draw() {

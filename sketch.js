@@ -403,9 +403,9 @@ function draw() {
   }
 
   if (params.dayTime) {
-    rushHour = 0;
+    dayShift = 0;
   } else {
-    rushHour = 1;
+    dayShift = 1;
   }
   
   if (

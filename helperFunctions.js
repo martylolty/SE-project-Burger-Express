@@ -23,15 +23,18 @@ function settablechairid(listc) {
         groupmembers.push(listc[i]);
       }
     }
-    for (let i = 0; i < tableList.length; i++) {
-      if (tableList[i].taken === false && tableList[i].exist === true) {
-        tableList[i].taken = true;
-        for (let x = 0; x < groupmembers.length; x++) {
-          groupmembers[x].table = tableList[i].id;
-          groupmembers[x].chair = chairtracker;
-          chairtracker = chairtracker + 1;
+    if (groupmembers.length > 0) {
+      for (let i = 0; i < tableList.length; i++) {
+        if (tableList[i].taken === false && tableList[i].exist === true) {
+          tableList[i].taken = true;
+
+          for (let x = 0; x < groupmembers.length; x++) {
+            groupmembers[x].table = tableList[i].id;
+            groupmembers[x].chair = chairtracker;
+            chairtracker++;
+          }
+          break;
         }
-        break;
       }
     }
   }

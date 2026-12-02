@@ -24,11 +24,40 @@ let employeePayTime = 0;
 
 let reviewList = []
 
-let star1 = ["Food took way too long! Will not come again! *", "Employees took way too long for the price. *", "Huuhhhhhh"]
-let star2 = ["Staff was nice, but the wait was too long **"]
-let star3 = ["Service was alright, and the food was good. Nothing outstanding. ***"]
-let star4 = ["The food was good, and the service was nice! ****"]
-let star5 = ["The service was so quick! The food was also good! *****"]
+let star1 = [
+  "Food took way too long! Will not come again! *",
+  "Employees took way too long for the price. *",
+  "I repeat, DO NOT COME HERE. This restaurant is horrible! *",
+  "Don't waste your money, you could cook so much faster yourself, and for cheaper. *",
+  "Food quality is terrible for the price and wait times! *",
+  "Do not support this food chain. I got yelled at by the employee even though they take so long for how expensive it is! *",
+];
+
+let star2 = [
+  "Staff was nice, but the wait was too long **",
+  "Wasn't so bad, but I feel like the price wasn't worth it for the wait times. **",
+  "Place was nice, but won't come back again. **",
+  "Things felt pretty below average, would not come back. **",
+];
+
+let star3 = [
+  "Service was alright, and the food was good. Nothing outstanding. ***",
+  "Average experience at a fast food chain sums up the experience. ***",
+  "Didn't feel like I got scammed, so I might come back. ***",
+  `I didn't wait "too" long for food, but food was kinda bad for price. I guess that should be expected for a fast food restaurant. ***`,
+];
+
+let star4 = [
+  "The food was good, and the service was nice! ****",
+  "I liked the quickness of service and food quality. ****",
+  "I felt the service and food was nice for a fast food restaurant. ****",
+];
+
+let star5 = [
+  "The service was so quick! The food was also good! *****",
+  "I loved the quick and fast customer service! *****",
+  "Food was delicious, and service was very quick. I only expected the fast service, but the food quality was very nice! *****",
+];
 
 // GUI
 const gui = new lil.GUI();
@@ -46,15 +75,44 @@ const params = {
   recipe: 1,
   workerPay: 17,
   timePay: 60,
-  
-  demo1: function demo1(){
-    layout1()
+
+  rushHour: function rushHour() {
+    // Placeholder to spawn more customers on demand with this function
   },
 
-  demo2: function demo2(){
-    layout2()
-  }
-  
+  clear: function clearCustomers() {
+    // Needs customers to be spawned to check if line of code is actually working (It doesn't probably)
+    customers = [];
+    for (let i = 0; i < employeeList.length; i++) {
+      employeeList[i].clearOrder();
+    }
+    for (let i = 0; i < tableList.length; i++) {
+      tableList[i].clearSpot();
+    }
+    for (let i = 0; i < chairList.length; i++) {
+      chairList[i].clearSpot();
+    }
+  },
+
+  demo1: function demo1() {
+    layout1();
+  },
+
+  demo2: function demo2() {
+    layout2();
+  },
+
+  demo3: function demo3() {
+    layout3();
+  },
+
+  demo4: function demo4() {
+    layout4();
+  },
+
+  demo5: function demo5() {
+    layout5();
+  },
 };
 
 //customer variables
@@ -99,10 +157,15 @@ function setup() {
   manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed");
   manage.add(params, "recipe", 1, 5, 1).name("Ingredients to Make Food");
   manage.add(params, "drivethru").name("Drive-Through");
+  manage.add(params, "rushHour").name("Rush Hour");
+  manage.add(params, "clear").name("Close");
   
-  let demos = gui.addFolder("Demo Restaurants")
+  let demos = gui.addFolder("Demo Restaurants");
   demos.add(params, "demo1").name("Burger Express");
   demos.add(params, "demo2").name("Mc Donalds");
+  demos.add(params, "demo3").name("Full Values");
+  demos.add(params, "demo4").name("Minty Restaurant");
+  demos.add(params, "demo5").name("Overwhelmed Operations");
   
 
   // Create tables

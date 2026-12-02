@@ -36,22 +36,19 @@ function settablechairid(listc) {
     }
   }
 }
-function settablechairid(listc) {
-  for (let a = 0; a < groups; a++) {
-    groupmembers = [];
-    chairtracker = 1;
-    for (let i = 0; i < listc.length; i++) {
-      if (listc[i].group === a) {
-        groupmembers.push(listc[i]);
+function setchairid(listchair) {
+  for (let a = 1; a <= tableList.length; a++) {
+    chairid = 1;
+    for (let i = 0; i < listchair.length; i++) {
+      if (a === listchair[i].group) {
+        if (chairid <= params.chairs) {
+          listchair[i].id = chairid;
+          chairid = chairid + 1;
+        } else {
+          listchair[i].id = 0;
+        }
       }
     }
-    for (let x = 0; x < groupmembers.length; x++) {
-      groupmembers[x].table = tabletracker;
-      groupmembers[x].chair = chairtracker;
-      chairtracker = chairtracker + 1;
-    }
-
-    tabletracker = tabletracker + 1;
   }
 }
 function movetosetchair(customers, listchair) {

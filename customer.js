@@ -26,6 +26,7 @@ class customer extends person {
     this.timerstarted = false;
     this.hasRated = false;
     this.doesthechairactuallyexist = false 
+    this.isRating = random(0,100) > 60;
   }
   //parent has draw
 
@@ -118,7 +119,6 @@ class customer extends person {
     }
     let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5)
     this.rating = round((patienceRating + qualityRating) / 2)
-    ratingList.push(this.rating)
     this.hasRated = true
   }}
   reposfood() {
@@ -164,6 +164,11 @@ finishedeating(listc) {
       if (dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5) {
           listc.splice(listc.indexOf(this), 1);
     }
+      if (this.isRating === true && this.hasRated === true){
+    ratingList.push(this.rating)
+    review(this.rating)
+    this.isRating = false
+  }
   }
 }
 }

@@ -25,8 +25,8 @@ class customer extends person {
     this.rating = 0;
     this.timerstarted = false;
     this.hasRated = false;
-    this.doesthechairactuallyexist = false 
-    this.isRating = random(0,100) > 60;
+    this.doesthechairactuallyexist = false;
+    this.leavepos = createVector(625, 760);
   }
   //parent has draw
 
@@ -42,7 +42,13 @@ class customer extends person {
       this.destination.y = 300;
       this.destination.x = 650 - this.spot * 20;
       super.movement();
-      if ( dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 2 && this.spot === 0 && this.table !== undefined && this.chair !== undefined) {
+      if (
+        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
+          2 &&
+        this.spot === 0 &&
+        this.table !== undefined &&
+        this.chair !== undefined
+      ) {
         this.ordered = true;
       }
     }
@@ -61,9 +67,8 @@ class customer extends person {
     if (this.carrying === false && this.seated === true) {
       for (let i = 0; i < listf.length; i++) {
         if (listf[i].id === this.id) {
-          
           this.food = listf[i];
-          
+
           if (this.food.ready === true) {
             this.destination = this.food.pos;
             super.movement();
@@ -88,7 +93,12 @@ class customer extends person {
     }
   }
   moveback() {
-    if (this.seated === true && this.carrying === true&& this.food !== null && this.food.eat === false) {
+    if (
+      this.seated === true &&
+      this.carrying === true &&
+      this.food !== null &&
+      this.food.eat === false
+    ) {
       this.destination = this.savechair;
       super.movement();
     }
@@ -102,25 +112,26 @@ class customer extends person {
     if (this.timerstarted === true && this.carrying === true) {
       this.time = (millis() - this.starttime) / 1000;
     }
-    
+
     let patienceRating;
-    if (this.carrying === true && this.hasRated === false){
-    
-    if (this.time < 10) {
-      patienceRating = 5
-    } else if (this.time < 20) {
-       patienceRating = 4
-    } else if (this.time < 30) {
-      patienceRating = 3
-    } else if (this.time < 40) {
-       patienceRating = 2
-    } else {
-       patienceRating = 1
+    if (this.carrying === true && this.hasRated === false) {
+      if (this.time < 10) {
+        patienceRating = 5;
+      } else if (this.time < 20) {
+        patienceRating = 4;
+      } else if (this.time < 30) {
+        patienceRating = 3;
+      } else if (this.time < 40) {
+        patienceRating = 2;
+      } else {
+        patienceRating = 1;
+      }
+      let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5);
+      this.rating = round((patienceRating + qualityRating) / 2);
+      ratingList.push(this.rating);
+      this.hasRated = true;
     }
-    let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5)
-    this.rating = round((patienceRating + qualityRating) / 2)
-    this.hasRated = true
-  }}
+  }
   reposfood() {
     if (this.savechair !== null && this.food !== null) {
       if (this.food.eat === true) {
@@ -156,40 +167,58 @@ class customer extends person {
       this.food.fulleaten = true;
     }
   }
-finishedeating(listc) {
-  if (this.food !== null) {
-    if (this.food.fulleaten === true) {
-      this.destination = createVector(700, 710);
-      super.movement();
-      if (dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5) {
+  finishedeating(listc) {
+    if (this.food !== null) {
+      if (this.food.fulleaten === true) {
+        this.destination = this.leavepos;
+        super.movement();
+        if (
+          dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
+          5
+        ) {
           listc.splice(listc.indexOf(this), 1);
-    }
-      if (this.isRating === true && this.hasRated === true){
-    ratingList.push(this.rating)
-    review(this.rating)
-    this.isRating = false
-  }
-  }
-}
-}
-checkchairs(custlist,chairlist){
-  this.doesthechairactuallyexist = false
-  if(this.table === undefined){
-    return 
-  }
-  for (let i = 0; i < chairlist.length; i++){
-    if (chairlist[i].group === this.table && chairlist[i].id === this.chair && chairlist[i].exist === true){
-      this.doesthechairactuallyexist = true
-      break
+        }
+      }
     }
   }
-  if (this.doesthechairactuallyexist === false ){
-    this.ordered = true
-    this.destination = createVector(700, 710)
-    super.movement();
-     if (dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5) {
-          custlist.splice(custlist.indexOf(this), 1);
+  checkchairs(custlist, chairlist) {
+    this.doesthechairactuallyexist = false;
+    if (this.table === undefined) {
+      return;
+    }
+    for (let i = 0; i < chairlist.length; i++) {
+      if (
+        chairlist[i].group === this.table &&
+        chairlist[i].id === this.chair &&
+        chairlist[i].exist === true
+      ) {
+        this.doesthechairactuallyexist = true;
+        break;
+      }
+    }
+    if (this.doesthechairactuallyexist === false) {
+      this.ordered = true;
+      this.destination = this.leavepos;
+      super.movement();
+      if (
+        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5
+      ) {
+        custlist.splice(custlist.indexOf(this), 1);
+      }
     }
   }
-}
+  checknumchairs(numchairs, listc) {
+    if (this.table === undefined) {
+      return;
+    }
+    if (this.chair > numchairs) {
+      this.destination = this.leavepos;
+      super.movement();
+      if (
+        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5
+      ) {
+        listc.splice(listc.indexOf(this), 1);
+      }
+    }
+  }
 }

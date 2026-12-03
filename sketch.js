@@ -96,7 +96,6 @@ const params = {
   name: "Burger Express",
   wall: "#ff8800",
   priceFood: 10,
-  drivethru: false,
   employees: 2,
   workerSpeed: 1,
   recipe: 1,
@@ -164,7 +163,6 @@ function setup() {
   manage.add(params, "employees", 1, 6, 1).name("Employees");
   manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed");
   manage.add(params, "recipe", 1, 5, 1).name("Ingredients to Make Food");
-  manage.add(params, "drivethru").name("Drive-Through");
   manage.add(params, "rushHour").name("Rush Hour");
   manage.add(params, "clear").name("Close");
 
@@ -318,19 +316,13 @@ function draw() {
   text(`Current Customers = ${customers.length}`, 1150, 375);
   text(`Current Ingredients = ${countI}`, 1150, 400);
 
-  // If the drive through is active
-  if (params.drivethru) {
     // Road and yellow broken line
     fill("#899778");
-    rect(0, 10, width, 95);
+    rect(0, 0, width, 100);
     fill("#eeff00");
     for (let i = 0; i < 20; i++) {
-      rect(0 + i * 100, 55, 50, 10);
+      rect(0 + i * 100, 50, 50, 10);
     }
-    // Drive through window
-    fill(100, 100, 255, 100);
-    rect(780, 105, 100, 20);
-  }
 
   // Displays tables if they exist
   for (let i = 0; i < tableList.length; i++) {
@@ -405,9 +397,9 @@ function draw() {
   }
 
   if (params.dayTime) {
-    dayShift = 0;
-  } else {
     dayShift = 1;
+  } else {
+    dayShift = 0;
   }
   
   if (

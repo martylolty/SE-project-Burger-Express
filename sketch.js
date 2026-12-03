@@ -83,6 +83,7 @@ let star5 = [
   "The service was so quick! The food was also good! *****",
   "I loved the quick and fast customer service! *****",
   "Food was delicious, and service was very quick. I only expected the fast service, but the food quality was very nice! *****",
+  "Wow, that owner, Ruhai Wang, was so hot!!! *****",
 ];
 
 // GUI

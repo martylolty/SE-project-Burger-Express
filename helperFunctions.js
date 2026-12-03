@@ -5,7 +5,7 @@ function spawngroups() {
   }
   for (let i = 0; i < groupsize; i++) {
     //speed is temp for testing
-    customers.push(new customer(700, 700, 5, groups, customerid));
+    customers.push(new customer(625, 760, 5, groups, customerid));
     customerid = customerid + 1;
   }
   groups = groups + 1;

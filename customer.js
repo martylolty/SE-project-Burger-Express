@@ -209,7 +209,7 @@ class customer extends person {
     }
   }
   checknumchairs(numchairs, listc) {
-    if (this.table === undefined) {
+    if (this.table === undefined || this.savechair === null) {
       return;
     }
     if (this.chair > numchairs) {

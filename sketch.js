@@ -57,6 +57,7 @@ let star1 = [
   "Don't waste your money, you could cook so much faster yourself, and for cheaper. *",
   "Food quality is terrible for the price and wait times! *",
   "Do not support this food chain. I got yelled at by the employee even though they take so long for how expensive it is! *",
+  "The restaurant was so bad! I wanted to speak to a manager about their employee's behaviour, and they ignored me! *",
 ];
 
 let star2 = [
@@ -77,6 +78,7 @@ let star4 = [
   "The food was good, and the service was nice! ****",
   "I liked the quickness of service and food quality. ****",
   "I felt the service and food were nice for a fast food restaurant. ****",
+  "The place was nice, and so was the food, but they should add cats as a theme. ****",
 ];
 
 let star5 = [
@@ -139,6 +141,11 @@ const params = {
   demo5: function demo5() {
     layout5();
   },
+
+  demo6: function demo6() {
+    layout6();
+  },
+  
 };
 
 function setup() {
@@ -157,21 +164,22 @@ function setup() {
 
   // GUI changes that have impact on business
   let manage = gui.addFolder("Management Decisions");
-  manage.add(params, "priceFood", 10).name("Price of Food");
+  manage.add(params, "priceFood", 1, 50).name("Price of Food");
   manage.add(params, "workerPay", 17).name("Worker Wage");
   manage.add(params, "timePay", 1).name("Seconds Until Employees are Paid");
   manage.add(params, "employees", 1, 6, 1).name("Employees");
   manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed");
-  manage.add(params, "recipe", 1, 5, 1).name("Ingredients to Make Food");
+  manage.add(params, "recipe", 1, 5, 1).name("Ingredient Tables");
   manage.add(params, "rushHour").name("Rush Hour");
   manage.add(params, "clear").name("Close");
 
   let demos = gui.addFolder("Demo Restaurants");
-  demos.add(params, "demo1").name("Burger Express");
-  demos.add(params, "demo2").name("Mc Donalds");
-  demos.add(params, "demo3").name("Full Values");
-  demos.add(params, "demo4").name("Minty Restaurant");
-  demos.add(params, "demo5").name("Overwhelmed Operations");
+  demos.add(params, "demo1").name("Burger Express"); // The Original
+  demos.add(params, "demo2").name("Mc Donalds"); // Random Alternative
+  demos.add(params, "demo3").name("Full Values"); // A restaurant with maxed out GUI values
+  demos.add(params, "demo4").name("Minty Restaurant"); // A restaurant with lowest 
+  demos.add(params, "demo5").name("Overwhelmed Operations"); // A lonely employee with no help and tons of customers
+  demos.add(params, "demo6").name("Midnight Cravings"); // A restaurant with a night time rush
 
   // Create tables
   for (let j = 0; j < 3; j++) {
@@ -316,13 +324,24 @@ function draw() {
   text(`Current Customers = ${customers.length}`, 1150, 375);
   text(`Current Ingredients = ${countI}`, 1150, 400);
 
-    // Road and yellow broken line
+  // Road and yellow broken line
+  if (params.dayTime) {
+    // Day time road is brighter
     fill("#899778");
     rect(0, 0, width, 100);
     fill("#eeff00");
     for (let i = 0; i < 20; i++) {
-      rect(0 + i * 100, 50, 50, 10);
+      rect(0 + i * 100, 45, 50, 10);
     }
+  } else {
+    // Night time road is darker
+    fill("#6f7a62");
+    rect(0, 0, width, 100);
+    fill("#c8d605");
+    for (let i = 0; i < 20; i++) {
+      rect(0 + i * 100, 45, 50, 10);
+    }
+  }
 
   // Displays tables if they exist
   for (let i = 0; i < tableList.length; i++) {

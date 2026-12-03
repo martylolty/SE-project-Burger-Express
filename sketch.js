@@ -358,6 +358,7 @@ function draw() {
     customers[i].reposfood();
     customers[i].finishedeating(customers);
     customers[i].checkchairs(customers,chairList)
+    customers[i].checknumchairs(params.chairs, customers)
   }
   
   movetosetchair(customers, chairList);

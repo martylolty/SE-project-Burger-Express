@@ -25,23 +25,28 @@ class customer extends person {
     this.rating = 0;
     this.timerstarted = false;
     this.hasRated = false;
-    this.doesthechairactuallyexist = false;
     this.leavepos = createVector(625, 760);
   }
   //parent has draw
-
+// method to put the customer in the the correct order when they line up to order food
   lineup(list) {
+    //if they haven't ordered yet run code
     if (this.ordered === false) {
+      //make an empty list
       let waiting = [];
+      //put all the customers that haven't odered yet in that list
       for (let i = 0; i < list.length; i++) {
         if (list[i].ordered === false) {
           waiting.push(list[i]);
         }
       }
+      //make your spot in line the index of the waiting list
       this.spot = waiting.indexOf(this);
+      //go to your spot
       this.destination.y = 300;
       this.destination.x = 650 - this.spot * 20;
       super.movement();
+      //if you're at the front of the line order  food, also checks if you haven't been assigned a table/chair and makes you wait a little
       if (
         dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
           2 &&
@@ -54,33 +59,44 @@ class customer extends person {
       }
     }
   }
+  //a vector is passed in
   movetochair(chair) {
-    if (this.ordered === true && this.seated === false) {
+    // if you have ordered and haven't sat down run code
+    if (this.ordered === true && this.seated === false) 
+    //go to your chair
       this.destination = chair;
       this.savechair = chair;
       super.movement();
+    // once at the chair turn this.seated = true, since you'va sat down
       if (dist(this.pos.x, this.pos.y, chair.x, chair.y) < 5) {
         this.seated = true;
       }
     }
-  }
+  //list of the food is passed in
   lfmyfood(listf) {
+    //if you not carrying a food and you've sat down at your chair run code
     if (this.carrying === false && this.seated === true) {
+      //find the food that has your id
       for (let i = 0; i < listf.length; i++) {
         if (listf[i].id === this.id) {
+          //set that food to this.food
           this.food = listf[i];
-
+          //once the food is read go to it
           if (this.food.ready === true) {
             this.destination = this.food.pos;
             super.movement();
           }
+          //break is here in case the customer's food hasn't been created yet.
           break;
         }
       }
     }
   }
+  // method to pick p food
   pickfood() {
+    //if your food exists run code
     if (this.food !== null) {
+      //if your at your food, set carrying to be  true and pay the store a little bit
       if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 5) {
         this.carrying = true;
         getMoney();
@@ -129,7 +145,7 @@ class customer extends person {
       }
       let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5);
       this.rating = round((patienceRating + qualityRating) / 2);
-      review(this.rating);
+      ratingList.push(this.rating);
       this.hasRated = true;
     }
   }
@@ -182,33 +198,15 @@ class customer extends person {
       }
     }
   }
-  checkchairs(custlist, chairlist) {
-    this.doesthechairactuallyexist = false;
-    if (this.table === undefined) {
+  checktables(numtable,listc){
+        if (this.table === undefined || this.savechair === null) {
       return;
     }
-    for (let i = 0; i < chairlist.length; i++) {
-      if (
-        chairlist[i].group === this.table &&
-        chairlist[i].id === this.chair &&
-        chairlist[i].exist === true
-      ) {
-        this.doesthechairactuallyexist = true;
-        break;
-      }
-    }
-    if (this.doesthechairactuallyexist === false) {
-      this.ordered = true;
-      this.destination = this.leavepos;
-      super.movement();
-      if (
-        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5
-      ) {
-        custlist.splice(custlist.indexOf(this), 1);
-      }
+    if(this.table > numtable){
+        listc.splice(listc.indexOf(this), 1);
     }
   }
-  checknumchairs(numchairs, listc) {
+  checkchairs(numchairs, listc) {
     if (this.table === undefined || this.savechair === null) {
       return;
     }

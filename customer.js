@@ -129,7 +129,7 @@ class customer extends person {
       }
       let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5);
       this.rating = round((patienceRating + qualityRating) / 2);
-      ratingList.push(this.rating);
+      review(this.rating);
       this.hasRated = true;
     }
   }

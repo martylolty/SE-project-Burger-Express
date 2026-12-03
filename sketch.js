@@ -376,8 +376,9 @@ function draw() {
     customers[i].eatfood();
     customers[i].reposfood();
     customers[i].finishedeating(customers);
-    customers[i].checkchairs(customers,chairList)
-    customers[i].checknumchairs(params.chairs, customers)
+    customers[i].checkchairs(params.chairs, customers)
+    customers[i].checktables(params.tables, customers)
+
   }
   
   movetosetchair(customers, chairList);

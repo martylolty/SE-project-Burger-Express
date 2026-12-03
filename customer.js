@@ -213,13 +213,7 @@ class customer extends person {
       return;
     }
     if (this.chair > numchairs) {
-      this.destination = this.leavepos;
-      super.movement();
-      if (
-        dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) < 5
-      ) {
-        listc.splice(listc.indexOf(this), 1);
-      }
+      listc.splice(listc.indexOf(this), 1);
     }
   }
 }

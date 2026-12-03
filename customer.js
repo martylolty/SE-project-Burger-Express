@@ -47,7 +47,8 @@ class customer extends person {
           2 &&
         this.spot === 0 &&
         this.table !== undefined &&
-        this.chair !== undefined
+        this.chair !== undefined &&
+        frameCount % 100 === 0
       ) {
         this.ordered = true;
       }

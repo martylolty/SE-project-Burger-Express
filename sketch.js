@@ -9,19 +9,19 @@ let ingredientList = [];
 // Employee Variables
 let employeeList = [];
 
-//customer variables
+// Customer variables
 let foods = [];
 let ftemp;
 let customers = [];
 
-//all customers go to one table for now
+// Customer variables for calculations
 let totalcustomers = 8;
 let groups = 0;
 let groupsize;
 let spawnInterval = 25;
 let lastSpawnTime = 0;
 
-//id's / tracking
+//id's / tracking to help assign movement
 let foodid = 0;
 let customerid = 0;
 let tableid = 0;
@@ -30,8 +30,7 @@ let groupmembers = [];
 let tabletracker = 1;
 let chairtracker = 1;
 
-
-// Variables used to create designs
+// Variables used to create designs like spacing or tiles
 let xtile1,
   ytile1 = 125;
 let xtile2,
@@ -39,7 +38,7 @@ let xtile2,
 let column = 0;
 let tableSpace;
 
-// Money and tracking of other things
+// Money and tracking for GUI or variables 
 let Revenue = 0;
 let Expenses = 0;
 let Profit = 0;
@@ -50,6 +49,7 @@ let reviewList = [];
 let rushHour = 1;
 let dayShift = 1
 
+// Reviews people can leave if they decide on a 1 star rating
 let star1 = [
   "Food took way too long! Will not come again! *",
   "Employees took way too long for the price. *",
@@ -60,6 +60,7 @@ let star1 = [
   "The restaurant was so bad! I wanted to speak to a manager about their employee's behaviour, and they ignored me! *",
 ];
 
+// Reviews people can leave if they decide on a 2 star rating
 let star2 = [
   "Staff was nice, but the wait was too long **",
   "Wasn't so bad, but I feel like the price wasn't worth it for the wait times. **",
@@ -67,6 +68,7 @@ let star2 = [
   "Things felt pretty below average, would not come back. **",
 ];
 
+// Reviews people can leave if they decide on a 3 star rating
 let star3 = [
   "Service was alright, and the food was good. Nothing outstanding. ***",
   "Average experience at a fast food chain sums up the experience. ***",
@@ -74,6 +76,7 @@ let star3 = [
   `I didn't wait "too" long for food, but the food was kinda bad for the price. I guess that should be expected for a fast food restaurant. ***`,
 ];
 
+// Reviews people can leave if they decide on a 4 star rating
 let star4 = [
   "The food was good, and the service was nice! ****",
   "I liked the quickness of service and food quality. ****",
@@ -81,6 +84,7 @@ let star4 = [
   "The place was nice, and so was the food, but they should add cats as a theme. ****",
 ];
 
+// Reviews people can leave if they decide on a 4 star rating
 let star5 = [
   "The service was so quick! The food was also good! *****",
   "I loved the quick and fast customer service! *****",
@@ -91,6 +95,7 @@ let star5 = [
 // GUI
 const gui = new lil.GUI();
 
+// Parameters of the GUI
 const params = {
   tables: 4,
   chairs: 4,
@@ -150,17 +155,18 @@ const params = {
 
 function setup() {
   createCanvas(1600, 800);
-  // Furniture
+  
+  // Furniture GUI
   let furn = gui.addFolder("Furniture");
   furn.add(params, "tables", 1, 12, 1).name("Tables");
   furn.add(params, "chairs", 1, 4, 1).name("Chairs per table");
   furn.add(params, "stoves", 1, 6, 1).name("Stoves");
 
-  // Random customization
+  // Random customization of business to make it match your business better
   let custom = gui.addFolder("Customization");
   custom.add(params, "name").name("Business Name");
-  custom.add(params, "dayTime").name("Day Time");
   custom.addColor(params, "wall").name("Wall Colour");
+  custom.add(params, "dayTime").name("Day Time");
 
   // GUI changes that have impact on business
   let manage = gui.addFolder("Management Decisions");
@@ -173,6 +179,7 @@ function setup() {
   manage.add(params, "rushHour").name("Rush Hour");
   manage.add(params, "clear").name("Close");
 
+  // Demo presets for kinds of restaurants
   let demos = gui.addFolder("Demo Restaurants");
   demos.add(params, "demo1").name("Burger Express"); // The Original
   demos.add(params, "demo2").name("Mc Donalds"); // Random Alternative
@@ -181,7 +188,7 @@ function setup() {
   demos.add(params, "demo5").name("Overwhelmed Operations"); // A lonely employee with no help and tons of customers
   demos.add(params, "demo6").name("Midnight Cravings"); // A restaurant with a night time rush
 
-  // Create tables
+  // Creates all table objects
   for (let j = 0; j < 3; j++) {
     tableSpace = 200;
     for (let k = 0; k < 4; k++) {
@@ -203,24 +210,26 @@ function setup() {
   }
   setchairid(chairList);
 
-  // Creates stoves
+  // Creates all stove objects
   for (let i = 0; i < 6; i += 1) {
     stoveList.push(new stove(createVector(900, 175 + i * 100), i));
   }
 
-  // Creates ingredient tables
+  // Creates all ingredient table objects
   for (let i = 0; i < 5; i += 1) {
     ingredientList.push(new ingredient(createVector(700, 400 + i * 50), i));
   }
 
-  // Creates Employees
+  // Creates all employee objects
   for (let i = 0; i < 6; i += 1) {
     employeeList.push(new Employee(random(700, 1020), random(300, 800), i + 1));
   }
 }
 
 function draw() {
+  // Calculation for profit
   Profit = Revenue - Expenses;
+  
   // Restaurant Designs
 
   // Outside grass
@@ -242,9 +251,9 @@ function draw() {
   // Kitchen floor
   fill(0);
   rect(700, 125, 300, 650);
-  fill(255);
 
   // Kitchen tiles checkerboard design
+  fill(255);
   for (let i = 0; i < 13; i++) {
     let xtile1 = 700;
     for (let j = 0; j < 6; j++) {
@@ -283,12 +292,14 @@ function draw() {
   rect(675, 200, 25, 200);
 
   // Business Information box on the side of the screen
+
+  // Text of name of restaurant and info
   fill(255);
   rect(1025, 125, 250, 650);
   fill(0);
   text(`${params.name}\nManagement Info`, 1150, 150);
 
-  // Stars
+  // Stars of restaurant
   textSize(50);
   text(`*****`, 1150, 230);
 
@@ -316,13 +327,13 @@ function draw() {
   // Text under the rating stars
   fill(0);
   textSize(20);
-  text(`Rating = ${ratings}`, 1150, 240);
-  text(`Current Reviews = ${reviewList.length}`, 1150, 275);
-  text(`Current Revenue = $${Revenue}`, 1150, 300);
-  text(`Current Expenses = $${Expenses}`, 1150, 325);
-  text(`Current Profit = $${Profit}`, 1150, 350);
-  text(`Current Customers = ${customers.length}`, 1150, 375);
-  text(`Current Ingredients = ${countI}`, 1150, 400);
+  text(`Rating = ${ratings}`, 1150, 240); // Actual rating value since visuals can be misleading
+  text(`Reviews = ${reviewList.length}`, 1150, 275); // Amount of reviews
+  text(`Revenue = $${round(Revenue*1000)/1000}`, 1150, 300); // Revenue is total money made
+  text(`Expenses = $${round(Expenses*1000)/1000}`, 1150, 325); // How much money is spend
+  text(`Profit = $${round(Revenue*1000)/1000}`, 1150, 350); // How much money you made total after expenses are calculated
+  text(`Customers = ${customers.length}`, 1150, 375); // Customers in the restaurant
+  text(`Ingredients Left = ${countI}`, 1150, 400); // How many ingredients ar eleft on every exist table
 
   // Road and yellow broken line
   if (params.dayTime) {
@@ -359,11 +370,12 @@ function draw() {
     stoveList[i].display();
   }
 
-  // Displays ingredient table
+  // Displays ingredient table if they exist
   for (let i = 0; i < ingredientList.length; i++) {
     ingredientList[i].display();
   }
 
+  // Customer methods
   for (let i = 0; i < customers.length; i++) {
     fill("red");
     customers[i].draw();
@@ -376,9 +388,8 @@ function draw() {
     customers[i].eatfood();
     customers[i].reposfood();
     customers[i].finishedeating(customers);
-    customers[i].checkchairs(params.chairs, customers)
-    customers[i].checktables(params.tables, customers)
-
+    customers[i].checkchairs(customers,chairList)
+    customers[i].checknumchairs(params.chairs, customers)
   }
   
   movetosetchair(customers, chairList);
@@ -422,7 +433,8 @@ function draw() {
   } else {
     dayShift = 0;
   }
-  
+
+  // Calculation for determining when customers arrive at the door. Depending on the ratings, rush hour, and whether it is day, it will decide how fast a customer comes in. The longest time a customer can take 
   if (
     millis() - lastSpawnTime >
     (spawnInterval * 1000) / ((ratings * rushHour) + dayShift)
@@ -450,8 +462,4 @@ function keyPressed() {
   if (key === "s") {
     Profit = Profit - 50;
   }
-}
-
-function mousePressed() {
-  print(mouseX, mouseY);
 }

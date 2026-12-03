@@ -75,6 +75,12 @@ function review(num) {
   reviewList.push(new ReviewC(num, 1035, random(425, 700)));
 }
 
+function updateGUI() {
+  for (let controller of gui.controllersRecursive()) {
+    controller.updateDisplay();
+  }
+}
+
 function layout1() {
   params.tables = 4;
   params.chairs = 4;
@@ -88,6 +94,8 @@ function layout1() {
   params.recipe = 1;
   params.workerPay = 17;
   params.timePay = 60;
+  params.dayTime = true;
+  params.rushHour = true;
 }
 
 function layout2() {
@@ -103,39 +111,48 @@ function layout2() {
   params.recipe = 1;
   params.workerPay = 17;
   params.timePay = 120;
+  params.dayTime = true;
+  params.rushHour = true;
+  updateGUI();
 }
 
-function layout3(){
+function layout3() {
   params.tables = 12;
   params.chairs = 4;
   params.stoves = 6;
   params.name = "Money Meals";
   params.wall = "#ffdd00";
-  params.priceFood = 20;
+  params.priceFood = 30;
   params.drivethru = true;
   params.employees = 6;
   params.workerSpeed = 3;
   params.recipe = 5;
   params.workerPay = 20;
   params.timePay = 180;
+  params.dayTime = true;
+  params.rushHour = true;
+  updateGUI();
 }
 
-function layout4(){
+function layout4() {
   params.tables = 1;
   params.chairs = 1;
   params.stoves = 1;
   params.name = "Money Meals";
   params.wall = "#00ff4c";
-  params.priceFood = 20;
+  params.priceFood = 5;
   params.drivethru = false;
   params.employees = 1;
   params.workerSpeed = 1;
   params.recipe = 1;
   params.workerPay = 17;
   params.timePay = 180;
+  params.dayTime = true;
+  params.rushHour = false;
+  updateGUI();
 }
 
-function layout5(){
+function layout5() {
   params.tables = 12;
   params.chairs = 4;
   params.stoves = 6;
@@ -148,4 +165,7 @@ function layout5(){
   params.recipe = 5;
   params.workerPay = 100;
   params.timePay = 240;
+  params.dayTime = true;
+  params.rushHour = true;
+  updateGUI();
 }

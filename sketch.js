@@ -164,7 +164,7 @@ function setup() {
 
   // GUI changes that have impact on business
   let manage = gui.addFolder("Management Decisions");
-  manage.add(params, "priceFood", 1, 50).name("Price of Food");
+  manage.add(params, "priceFood", 1, 30, 0.05).name("Price of Food");
   manage.add(params, "workerPay", 17).name("Worker Wage");
   manage.add(params, "timePay", 1).name("Seconds Until Employees are Paid");
   manage.add(params, "employees", 1, 6, 1).name("Employees");

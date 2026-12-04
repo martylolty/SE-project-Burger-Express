@@ -29,6 +29,7 @@ let chairid;
 let groupmembers = [];
 let tabletracker = 1;
 let chairtracker = 1;
+let tempcustomer;
 
 // Variables used to create designs like spacing or tiles
 let xtile1,
@@ -387,9 +388,21 @@ function draw() {
     customers[i].moveback();
     customers[i].eatfood();
     customers[i].reposfood();
+    if(tempcustomer !== customers[i]){
+      continue
+    }
     customers[i].finishedeating(customers);
+        if(tempcustomer !== customers[i]){
+      continue
+    }
     customers[i].checkchairs(customers,chairList)
+        if(tempcustomer !== customers[i]){
+      continue
+    }
     customers[i].checknumchairs(params.chairs, customers)
+        if(tempcustomer !== customers[i]){
+      continue
+    }
   }
   
   movetosetchair(customers, chairList);

@@ -19,8 +19,18 @@ class food1 {
       this.ready = true;
     }
     if (this.fulleaten === false) {
-      fill(0, 128, 0, this.alpha);
-      circle(this.pos.x, this.pos.y, 20);
+      fill(171, 122, 73, this.alpha);
+      rect(this.pos.x - 10, this.pos.y , 20, 5);
+      fill(200, 0, 0, this.alpha)
+      rect(this.pos.x - 10, this.pos.y + 5, 20, 2.5)
+      fill(255, 255, 0, this.alpha)
+      rect(this.pos.x - 10, this.pos.y + 7.5, 20, 2.5)
+      fill(69,1,1, this.alpha)
+      rect(this.pos.x - 10, this.pos.y + 10, 20, 2.5)
+      fill(0, 128, 0, this.alpha)
+      rect(this.pos.x - 10, this.pos.y + 12.5, 20, 2.5)
+      fill(171, 122, 73, this.alpha);
+      rect(this.pos.x - 10, this.pos.y + 15, 20, 5);
     }
     pop();
   }

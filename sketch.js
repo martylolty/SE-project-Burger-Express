@@ -467,11 +467,12 @@ function draw() {
   }
 
   // Employee Salary payment calculation
+  if (!paused){
   if (millis() - employeePayTime > params.timePay * 1000) {
     Expenses += params.workerPay * params.employees;
 
     employeePayTime = millis();
-  }
+  }}
 
   // Customers coming in intervals
   let sRating = map(ratings, 1, 5, 1, 2);

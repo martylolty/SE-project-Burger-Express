@@ -205,32 +205,39 @@ class customer extends person {
       return;
     }
     if (this.table > numtable && this.id !== undefined) {
-      if (this.food !== null) {
-        for (let i = listf.length - 1; (i) => 0; i--) {
-          if(listf[i] === undefined){
-            listf.splice(listf[i], 1);
-          }
-          if (this.id === listf[i].id) {
-            listf.splice(listf[i], 1);
-          }
+      for (let i = listf.length - 1; i >= 0; i--) {
+        if (listf[i] === undefined || this.id === listf[i].id) {
+          listf.splice(i, 1);
+        }
+      }
+      for (let i = 0; i < employeeList.length; i++) {
+        if (
+          employeeList[i].order !== null &&
+          employeeList[i].order.id === this.id
+        ) {
+          employeeList[i].clearOrder();
         }
       }
       listc.splice(listc.indexOf(this), 1);
     }
   }
+
   checkchairs(numchairs, listc, listf) {
     if (this.table === undefined || this.savechair === null) {
       return;
     }
     if (this.chair > numchairs && this.id !== undefined) {
-      if (this.food !== null) {
-        for (let i = listf.length - 1; (i) => 0; i--) {
-          if(listf[i] === undefined){
-              listf.splice(listf[i], 1);
-          }
-          if (this.id === listf[i].id) {
-            listf.splice(listf[i], 1);
-          }
+      for (let i = listf.length - 1; i >= 0; i--) {
+        if (listf[i] === undefined || this.id === listf[i].id) {
+          listf.splice(i, 1);
+        }
+      }
+      for (let i = 0; i < employeeList.length; i++) {
+        if (
+          employeeList[i].order !== null &&
+          employeeList[i].order.id === this.id
+        ) {
+          employeeList[i].clearOrder();
         }
       }
       listc.splice(listc.indexOf(this), 1);

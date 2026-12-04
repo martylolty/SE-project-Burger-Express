@@ -158,7 +158,7 @@ class Employee extends person {
           this.ingredientTable = null;
         }
         return;
-      }}
+      }
 
       if (this.state === "wandering") {
         this.wander();
@@ -169,13 +169,14 @@ class Employee extends person {
       if (this.state === "travelling") {
         this.moveToStove(this.stove);
       }
-      if (this.state === "cooking") {
-        this.makeFood();
-      }
+      
       if (this.state === "complete") {
         this.completeOrder();
       }
   }
+  if (this.state === "cooking" && this.exist) {
+        this.makeFood();
+      }}
   findClosestIngredientTable() {
     if (!this.pause) {
       let shortestDistance = 1000000;
@@ -199,8 +200,13 @@ class Employee extends person {
   }
   getFood(ingredientTable) {
     if (!this.pause) {
-      if (ingredientTable === null) {
+      if (ingredientTable === null || !ingredientTable.exist) {
+        if (ingredientTable !== null){
+          ingredientTable.taken = false
+        }
+        this.ingredientTable = null
         this.state = "wandering";
+        
         return;
       }
       let distance = dist(
@@ -274,6 +280,17 @@ class Employee extends person {
 
     if (!this.pause) {
       if (this.cookLength >= 30) {
+        let customerStillHere = false;
+        for (let i = 0; i < customers.length; i++){
+          if (customers[i] === this.order){
+            customerStillHere = true;
+            break
+          }
+        }
+        if (this.order === null || !customerStillHere){
+          this.clearOrder()
+          return;
+        }
         this.food = new food1(this.pos.x, this.pos.y, this.order.id);
         foods.push(this.food);
         this.food.foodQuality = 100 - params.workerSpeed * round(random(2, 12));

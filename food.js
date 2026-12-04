@@ -48,7 +48,6 @@ class food1 {
       this.pause = true
       this.alpha = lerp(this.alpha, 0.01, 0);
       this.tracker++
-      print(this.eat)
     }
   }
 

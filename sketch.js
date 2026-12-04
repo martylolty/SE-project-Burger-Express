@@ -39,7 +39,7 @@ let xtile2,
 let column = 0;
 let tableSpace;
 
-// Money and tracking for GUI or variables 
+// Money and tracking for GUI or variables
 let Revenue = 0;
 let Expenses = 0;
 let Profit = 0;
@@ -48,7 +48,12 @@ let employeePayTime = 0;
 let countI = 0;
 let reviewList = [];
 let rushHour = 1;
-let dayShift = 1
+let dayShift = 1;
+
+// GUI pausing variables
+let pauseGUI;
+let paused = false;
+let pauseName = "Pause";
 
 // Reviews people can leave if they decide on a 1 star rating
 let star1 = [
@@ -112,15 +117,46 @@ const params = {
   dayTime: true,
   rushHour: false,
 
+  pause: function pause() {
+    if (paused == false) {
+      paused = true;
+      pauseName = "Resume";
+      for (let i = 0; i < customers.length; i++) {
+        customers[i].freeze();
+      }
+      for (let i = 0; i < foods.length; i++) {
+        foods[i].freeze();
+      }
+      for (let i = 0; i < employeeList.length; i++) {
+        employeeList[i].freeze();
+      }
+      for (let i = 0; i < reviewList.length; i++) {
+        reviewList[i].freeze();
+      }
+    } else if (paused == true) {
+      paused = false;
+      pauseName = "Pause";
+      for (let i = 0; i < customers.length; i++) {
+        customers[i].unfreeze();
+      }
+      for (let i = 0; i < foods.length; i++) {
+        foods[i].unfreeze();
+      }
+      for (let i = 0; i < employeeList.length; i++) {
+        employeeList[i].unfreeze();
+      }
+      for (let i = 0; i < reviewList.length; i++) {
+        reviewList[i].unfreeze();
+      }
+    }
+    pauseGUI.name(pauseName);
+    updateGUI();
+    print(paused);
+  },
+
   clear: function clearCustomers() {
-    // Empty list for now since I have no idea how to do this
-    customers = []
-    
-    // for (let i = 0; i < customers.length; i++) {
-    //   customers[i].forceFinish();
-    //   customers[i].finishedeating(customers);
-    // }
-    
+    customers = [];
+
     for (let i = 0; i < employeeList.length; i++) {
       employeeList[i].clearOrder();
     }
@@ -151,12 +187,11 @@ const params = {
   demo6: function demo6() {
     layout6();
   },
-  
 };
 
 function setup() {
   createCanvas(1600, 800);
-  
+
   // Furniture GUI
   let furn = gui.addFolder("Furniture");
   furn.add(params, "tables", 1, 12, 1).name("Tables");
@@ -178,14 +213,15 @@ function setup() {
   manage.add(params, "workerSpeed", 1, 3, 1).name("Worker Speed");
   manage.add(params, "recipe", 1, 5, 1).name("Ingredient Tables");
   manage.add(params, "rushHour").name("Rush Hour");
-  manage.add(params, "clear").name("Close");
+  pauseGUI = manage.add(params, "pause").name(pauseName); // A variable to make the name change in the middle of the simulation
+  manage.add(params, "clear").name("Kick Current Customers");
 
   // Demo presets for kinds of restaurants
   let demos = gui.addFolder("Demo Restaurants");
   demos.add(params, "demo1").name("Burger Express"); // The Original
   demos.add(params, "demo2").name("Mc Donalds"); // Random Alternative
   demos.add(params, "demo3").name("Full Values"); // A restaurant with maxed out GUI values
-  demos.add(params, "demo4").name("Minty Restaurant"); // A restaurant with lowest 
+  demos.add(params, "demo4").name("Minty Restaurant"); // A restaurant with lowest
   demos.add(params, "demo5").name("Overwhelmed Operations"); // A lonely employee with no help and tons of customers
   demos.add(params, "demo6").name("Midnight Cravings"); // A restaurant with a night time rush
 
@@ -230,15 +266,15 @@ function setup() {
 function draw() {
   // Calculation for profit
   Profit = Revenue - Expenses;
-  
+
   // Restaurant Designs
 
   // Outside grass
   textAlign(CENTER);
-  if(params.dayTime){
-      background("#BCFF64");
-  }else{
-      background("#93c157");
+  if (params.dayTime) {
+    background("#BCFF64");
+  } else {
+    background("#93c157");
   }
 
   // Walls of business
@@ -330,9 +366,9 @@ function draw() {
   textSize(20);
   text(`Rating = ${ratings}`, 1150, 240); // Actual rating value since visuals can be misleading
   text(`Reviews = ${reviewList.length}`, 1150, 275); // Amount of reviews
-  text(`Revenue = $${round(Revenue*1000)/1000}`, 1150, 300); // Revenue is total money made
-  text(`Expenses = $${round(Expenses*1000)/1000}`, 1150, 325); // How much money is spend
-  text(`Profit = $${round(Revenue*1000)/1000}`, 1150, 350); // How much money you made total after expenses are calculated
+  text(`Revenue = $${round(Revenue * 1000) / 1000}`, 1150, 300); // Revenue is total money made
+  text(`Expenses = $${round(Expenses * 1000) / 1000}`, 1150, 325); // How much money is spend
+  text(`Profit = $${round(Revenue * 1000) / 1000}`, 1150, 350); // How much money you made total after expenses are calculated
   text(`Customers = ${customers.length}`, 1150, 375); // Customers in the restaurant
   text(`Ingredients Left = ${countI}`, 1150, 400); // How many ingredients ar eleft on every exist table
 
@@ -379,7 +415,7 @@ function draw() {
   // Customer methods
   for (let i = 0; i < customers.length; i++) {
     fill("red");
-    tempcustomer = customers[i]
+    tempcustomer = customers[i];
     customers[i].draw();
     customers[i].lineup(customers);
     customers[i].lfmyfood(foods);
@@ -389,29 +425,29 @@ function draw() {
     customers[i].moveback();
     customers[i].eatfood();
     customers[i].reposfood();
-        if(tempcustomer !== customers[i]){
-      continue
+    if (tempcustomer !== customers[i]) {
+      continue;
     }
     customers[i].finishedeating(customers);
-        if(tempcustomer !== customers[i]){
-      continue
+    if (tempcustomer !== customers[i]) {
+      continue;
     }
-    customers[i].checkchairs(params.chairs, customers, foods)
-        if(tempcustomer !== customers[i]){
-      continue
+    customers[i].checkchairs(params.chairs, customers, foods);
+    if (tempcustomer !== customers[i]) {
+      continue;
     }
-    customers[i].checktables(params.tables, customers, foods)
-        if(tempcustomer !== customers[i]){
-      continue
+    customers[i].checktables(params.tables, customers, foods);
+    if (tempcustomer !== customers[i]) {
+      continue;
     }
   }
-  
+
   movetosetchair(customers, chairList);
-  
+
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].checktaken(customers);
   }
-  
+
   for (let i = 0; i < foods.length; i++) {
     foods[i].draw();
     foods[i].eating();
@@ -435,7 +471,7 @@ function draw() {
 
   // Customers coming in intervals
   let sRating = map(ratings, 1, 5, 1, 2);
-  
+
   if (params.rushHour) {
     rushHour = 1;
   } else {
@@ -448,16 +484,18 @@ function draw() {
     dayShift = 0;
   }
 
-  // Calculation for determining when customers arrive at the door. Depending on the ratings, rush hour, and whether it is day, it will decide how fast a customer comes in. The longest time a customer can take 
-  if (
-    millis() - lastSpawnTime >
-    (spawnInterval * 1000) / ((ratings * rushHour) + dayShift)
-  ) {
-    totalcustomers += 1;
-    if (customers.length < totalcustomers) {
-      spawngroups();
-      settablechairid(customers);
-      lastSpawnTime = millis();
+  // Calculation for determining when customers arrive at the door. Depending on the ratings, rush hour, and whether it is day, it will decide how fast a customer comes in. The longest time it takes for a customer to come in is 30 seconds. The shortest is 5 seconds.
+  if (!paused) {
+    if (
+      millis() - lastSpawnTime >
+      (spawnInterval * 1000) / (ratings * rushHour + dayShift)
+    ) {
+      totalcustomers += 1;
+      if (customers.length < totalcustomers) {
+        spawngroups();
+        settablechairid(customers);
+        lastSpawnTime = millis();
+      }
     }
   }
 }

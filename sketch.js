@@ -393,15 +393,15 @@ function draw() {
       continue
     }
     customers[i].finishedeating(customers);
-        if(tempcustomer !== customers[i] ||  customers[i].food === undefined){
+        if(tempcustomer !== customers[i]){
       continue
     }
     customers[i].checkchairs(params.chairs, customers, foods)
-        if(tempcustomer !== customers[i]  || customers[i].food === undefined){
+        if(tempcustomer !== customers[i]){
       continue
     }
     customers[i].checktables(params.tables, customers, foods)
-        if(tempcustomer !== customers[i]  || customers[i].food === undefined){
+        if(tempcustomer !== customers[i]){
       continue
     }
   }

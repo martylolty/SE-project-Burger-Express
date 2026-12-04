@@ -193,6 +193,10 @@ class customer extends person {
         ) {
           listc.splice(listc.indexOf(this), 1);
         }
+        if (this.isRating === true && this.hasRated === true){
+          ratingList.push(this.rating)
+          review(this.rating)
+          this.isRating = false}
       }
     }
   }

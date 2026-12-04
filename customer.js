@@ -26,10 +26,9 @@ class customer extends person {
     this.timerstarted = false;
     this.hasRated = false;
     this.leavepos = createVector(625, 760);
-    this.isRating = random(0,100) > 60;
   }
   //parent has draw
-// method to put the customer in the the correct order when they line up to order food
+// method to put the customer in the correct order when they line up to order food
   lineup(list) {
     //if they haven't ordered yet run code
     if (this.ordered === false) {
@@ -98,7 +97,7 @@ class customer extends person {
     //if your food exists run code
     if (this.food !== null) {
       //if your at your food, set carrying to be  true and pay the store a little bit
-      if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 5) {
+      if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 10) {
         this.carrying = true;
         getMoney();
       }
@@ -146,6 +145,7 @@ class customer extends person {
       }
       let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5);
       this.rating = round((patienceRating + qualityRating) / 2);
+      ratingList.push(this.rating);
       this.hasRated = true;
     }
   }
@@ -153,18 +153,18 @@ class customer extends person {
     if (this.savechair !== null && this.food !== null) {
       if (this.food.eat === true) {
         if (this.chair === 1) {
-          this.food.pos.y = this.pos.y + 30;
+          this.food.pos.y = this.pos.y + 25;
         }
         if (this.chair === 2) {
-          this.food.pos.y = this.pos.y + 5;
+          this.food.pos.y = this.pos.y - 10;
           this.food.pos.x = this.pos.x - 30;
         }
         if (this.chair === 3) {
-          this.food.pos.y = this.pos.y - 30;
+          this.food.pos.y = this.pos.y - 40;
         }
         if (this.chair === 4) {
-          this.food.pos.y = this.pos.y + 5;
-          this.food.pos.x = this.pos.x + 30;
+          this.food.pos.y = this.pos.y + 10;
+          this.food.pos.x = this. pos. x + 30
         }
       }
     }
@@ -195,28 +195,29 @@ class customer extends person {
         ) {
           listc.splice(listc.indexOf(this), 1);
         }
-        if (this.isRating === true && this.hasRated === true){
-    ratingList.push(this.rating)
-    review(this.rating)
-    this.isRating = false
-  }
       }
     }
   }
-  checktables(numtable,listc){
+  checktables(numtable,listc,listf){
         if (this.table === undefined || this.savechair === null) {
       return;
     }
     if(this.table > numtable){
         listc.splice(listc.indexOf(this), 1);
+      if (listf.indexOf(this.food) !== undefined){
+        listf.splice(listf.indexOf(this.food), 1)
+      }
     }
   }
-  checkchairs(numchairs, listc) {
+  checkchairs(numchairs, listc,listf) {
     if (this.table === undefined || this.savechair === null) {
       return;
     }
     if (this.chair > numchairs) {
       listc.splice(listc.indexOf(this), 1);
+      if (listf.indexOf(this.food) !== undefined){
+      listf.splice(listf.indexOf(this.food), 1)
+      }
     }
   }
 }

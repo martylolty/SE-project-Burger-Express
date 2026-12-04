@@ -368,7 +368,7 @@ function draw() {
   text(`Reviews = ${reviewList.length}`, 1150, 275); // Amount of reviews
   text(`Revenue = $${round(Revenue * 1000) / 1000}`, 1150, 300); // Revenue is total money made
   text(`Expenses = $${round(Expenses * 1000) / 1000}`, 1150, 325); // How much money is spend
-  text(`Profit = $${round(Revenue * 1000) / 1000}`, 1150, 350); // How much money you made total after expenses are calculated
+  text(`Profit = $${round(Profit * 1000) / 1000}`, 1150, 350); // How much money you made total after expenses are calculated
   text(`Customers = ${customers.length}`, 1150, 375); // Customers in the restaurant
   text(`Ingredients Left = ${countI}`, 1150, 400); // How many ingredients ar eleft on every exist table
 
@@ -395,6 +395,7 @@ function draw() {
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].display();
   }
+  setchairid(chairList)
   settablechairid(customers);
 
   // Displays chairs if they exist
@@ -413,7 +414,7 @@ function draw() {
   }
 
   // Customer methods
-  for (let i = 0; i < customers.length; i++) {
+  for (let i = customers.length - 1; i>= 0; i--) {
     fill("red");
     tempcustomer = customers[i];
     customers[i].draw();
@@ -428,7 +429,7 @@ function draw() {
     if (tempcustomer !== customers[i]) {
       continue;
     }
-    customers[i].finishedeating(customers);
+    customers[i].finishedeating(customers, foods);
     if (tempcustomer !== customers[i]) {
       continue;
     }
@@ -458,8 +459,11 @@ function draw() {
     employeeList[i].update();
   }
 
-  for (let i = 0; i < reviewList.length; i += 1) {
+  for (let i = reviewList.length  - 1; i >= 0; i--) {
     reviewList[i].display();
+    if (reviewList[i].finished){
+      reviewList.splice(i,1)
+    }
   }
 
   // Employee Salary payment calculation
@@ -473,9 +477,9 @@ function draw() {
   let sRating = map(ratings, 1, 5, 1, 2);
 
   if (params.rushHour) {
-    rushHour = 1;
-  } else {
     rushHour = 2;
+  } else {
+    rushHour = 1;
   }
 
   if (params.dayTime) {

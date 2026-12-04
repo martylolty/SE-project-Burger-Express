@@ -26,10 +26,9 @@ class customer extends person {
     this.timerstarted = false;
     this.hasRated = false;
     this.leavepos = createVector(625, 760);
-    this.isRating = random(0,100) > 60;
   }
   //parent has draw
-// method to put the customer in the correct order when they line up to order food
+  // method to put the customer in the correct order when they line up to order food
   lineup(list) {
     //if they haven't ordered yet run code
     if (this.ordered === false) {
@@ -63,16 +62,16 @@ class customer extends person {
   //a vector is passed in
   movetochair(chair) {
     // if you have ordered and haven't sat down run code
-    if (this.ordered === true && this.seated === false) 
-    //go to your chair
+    if (this.ordered === true && this.seated === false)
+      //go to your chair
       this.destination = chair;
-      this.savechair = chair;
-      super.movement();
+    this.savechair = chair;
+    super.movement();
     // once at the chair turn this.seated = true, since you'va sat down
-      if (dist(this.pos.x, this.pos.y, chair.x, chair.y) < 5) {
-        this.seated = true;
-      }
+    if (dist(this.pos.x, this.pos.y, chair.x, chair.y) < 5) {
+      this.seated = true;
     }
+  }
   //list of the food is passed in
   lfmyfood(listf) {
     //if you not carrying a food and you've sat down at your chair run code
@@ -121,7 +120,6 @@ class customer extends person {
       super.movement();
     }
   }
-
   patience() {
     if (this.seated === true && this.timerstarted === false) {
       this.starttime = millis();
@@ -164,7 +162,7 @@ class customer extends person {
         }
         if (this.chair === 4) {
           this.food.pos.y = this.pos.y + 10;
-          this.food.pos.x = this. pos. x + 30
+          this.food.pos.x = this.pos.x + 30;
         }
       }
     }
@@ -195,42 +193,29 @@ class customer extends person {
         ) {
           listc.splice(listc.indexOf(this), 1);
         }
-         if (this.isRating === true && this.hasRated === true){
-    ratingList.push(this.rating)
-    review(this.rating)
-    this.isRating = false
-  }
       }
     }
   }
-  checktables(numtable,listc,listf){
-        if (this.table === undefined || this.savechair === null) {
+  checktables(numtable, listc, listf) {
+    if (this.table === undefined || this.savechair === null) {
       return;
     }
-    if(this.table > numtable){
-        listc.splice(listc.indexOf(this), 1);
-      if (listf.indexOf(this.food) !== undefined){
-        listf.splice(listf.indexOf(this.food), 1)
+    if (this.table > numtable) {
+      if (this.food !== null) {
+        listf.splice(listf.indexOf(this.food), 1);
       }
+      listc.splice(listc.indexOf(this), 1);
     }
   }
-  checkchairs(numchairs, listc,listf) {
+  checkchairs(numchairs, listc, listf) {
     if (this.table === undefined || this.savechair === null) {
       return;
     }
     if (this.chair > numchairs) {
-      listc.splice(listc.indexOf(this), 1);
-      if (listf.indexOf(this.food) !== undefined){
-      listf.splice(listf.indexOf(this.food), 1)
+      if (this.food !== null) {
+        listf.splice(listf.indexOf(this.food), 1);
       }
+      listc.splice(listc.indexOf(this), 1);
     }
-  }
-  
-  freeze() {
-    this.speed = 0;
-  }
-
-  unfreeze() {
-    this.speed = 5;
   }
 }

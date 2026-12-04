@@ -225,4 +225,12 @@ class customer extends person {
       }
     }
   }
+  
+  freeze() {
+    this.speed = 0;
+  }
+
+  unfreeze() {
+    this.speed = 5;
+  }
 }

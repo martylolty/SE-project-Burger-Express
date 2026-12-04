@@ -9,6 +9,7 @@ class ReviewC {
 
     this.maxX = 1275 - this.x
     this.maxY = 775 - this.y
+    this.pause = false
 
     if (this.star == 1) {
       ratingList.push(1);
@@ -33,14 +34,20 @@ class ReviewC {
     textAlign(LEFT);
     fill(0, 0, 0, this.transparency);
     text(this.comment, this.x, this.y, this.maxX, this.maxY);
-    if (this.fadeIn) {
+    if (this.fadeIn && !this.pause) {
       this.transparency += 1.5;
       if (this.transparency > 256) {
         this.fadeIn = false;
       }
-    } else if (!this.fadeIn) {
+    } else if (!this.fadeIn && !this.pause) {
       this.transparency -= 2;
     }
     textAlign(CENTER);
+  }
+  freeze(){
+    this.pause = true
+  }
+  unfreeze(){
+    this.pause = false
   }
 }

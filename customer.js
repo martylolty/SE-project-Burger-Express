@@ -196,13 +196,20 @@ class customer extends person {
       }
     }
   }
-  checktables(numtable, listc, listf) {
+    checktables(numtable, listc, listf) {
     if (this.table === undefined || this.savechair === null) {
       return;
     }
-    if (this.table > numtable) {
+    if (this.table > numtable && this.id !== undefined) {
       if (this.food !== null) {
-        listf.splice(listf.indexOf(this.food), 1);
+        for (let i = listf.length - 1; (i) => 0; i--) {
+          if(listf[i] === undefined){
+            listf.splice(listf[i], 1);
+          }
+          if (this.id === listf[i].id) {
+            listf.splice(listf[i], 1);
+          }
+        }
       }
       listc.splice(listc.indexOf(this), 1);
     }
@@ -211,9 +218,16 @@ class customer extends person {
     if (this.table === undefined || this.savechair === null) {
       return;
     }
-    if (this.chair > numchairs) {
+    if (this.chair > numchairs && this.id !== undefined) {
       if (this.food !== null) {
-        listf.splice(listf.indexOf(this.food), 1);
+        for (let i = listf.length - 1; (i) => 0; i--) {
+          if(listf[i] === undefined){
+              listf.splice(listf[i], 1);
+          }
+          if (this.id === listf[i].id) {
+            listf.splice(listf[i], 1);
+          }
+        }
       }
       listc.splice(listc.indexOf(this), 1);
     }

@@ -42,4 +42,20 @@ class food1 {
       this.fulleaten = true;
     }
   }
+  
+  freeze(){
+    if(this.eat){
+      this.pause = true
+      this.alpha = lerp(this.alpha, 0.01, 0);
+      this.tracker++
+      print(this.eat)
+    }
+  }
+
+  unfreeze(){
+    if(this.tracker > 0){
+      this.eat = true
+      this.pause = false
+    }
+  }
 }

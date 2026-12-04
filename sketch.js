@@ -388,19 +388,19 @@ function draw() {
     customers[i].moveback();
     customers[i].eatfood();
     customers[i].reposfood();
-    if(tempcustomer !== customers[i]){
+        if(tempcustomer !== customers[i]){
       continue
     }
     customers[i].finishedeating(customers);
-        if(tempcustomer !== customers[i]){
+        if(tempcustomer !== customers[i] ||  customers[i].food === undefined){
       continue
     }
-    customers[i].checkchairs(customers,chairList)
-        if(tempcustomer !== customers[i]){
+    customers[i].checkchairs(params.chairs, customers, foods)
+        if(tempcustomer !== customers[i]  || customers[i].food === undefined){
       continue
     }
-    customers[i].checknumchairs(params.chairs, customers)
-        if(tempcustomer !== customers[i]){
+    customers[i].checktables(params.tables, customers, foods)
+        if(tempcustomer !== customers[i]  || customers[i].food === undefined){
       continue
     }
   }

@@ -379,6 +379,7 @@ function draw() {
   // Customer methods
   for (let i = 0; i < customers.length; i++) {
     fill("red");
+    tempcustomer = customers[i]
     customers[i].draw();
     customers[i].lineup(customers);
     customers[i].lfmyfood(foods);

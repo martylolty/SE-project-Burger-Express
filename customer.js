@@ -5,6 +5,7 @@ class customer extends person {
     this.posx = posx;
     this.posy = posy;
     this.speed = speed;
+    this.savedSpeed = speed;
     this.group = group;
     this.destination = createVector(100, 500);
     //carrying variables
@@ -14,7 +15,6 @@ class customer extends person {
     this.table;
     this.chair;
     this.exist = true;
-
     this.spot;
     this.ordered = false;
     this.id = id;
@@ -223,6 +223,6 @@ class customer extends person {
   }
 
   unfreeze() {
-    this.speed = 5;
+    this.speed = this.savedSpeed;
   }
 }

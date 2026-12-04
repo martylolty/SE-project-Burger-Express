@@ -96,6 +96,7 @@ function layout1() {
   params.timePay = 60;
   params.dayTime = true;
   params.rushHour = true;
+  updateGUI();
 }
 
 function layout2() {
@@ -166,6 +167,24 @@ function layout5() {
   params.workerPay = 100;
   params.timePay = 240;
   params.dayTime = true;
+  params.rushHour = true;
+  updateGUI();
+}
+
+function layout6() {
+  params.tables = 12;
+  params.chairs = 4;
+  params.stoves = 6;
+  params.name = "Yum Yum Dots!";
+  params.wall = "#2ea126";
+  params.priceFood = 20;
+  params.drivethru = false;
+  params.employees = 6;
+  params.workerSpeed = 1;
+  params.recipe = 5;
+  params.workerPay = 50;
+  params.timePay = 120;
+  params.dayTime = false;
   params.rushHour = true;
   updateGUI();
 }

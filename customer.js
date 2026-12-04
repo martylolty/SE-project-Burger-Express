@@ -218,4 +218,11 @@ class customer extends person {
       listc.splice(listc.indexOf(this), 1);
     }
   }
+  freeze() {
+    this.speed = 0;
+  }
+
+  unfreeze() {
+    this.speed = 5;
+  }
 }

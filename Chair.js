@@ -32,6 +32,8 @@ class chair extends furniture {
     } else {
     }
   }
+
+  // Helps to give position information for navigation of customers
   getposition() {
   if (this.location === 1) {
     return createVector(this.table.location.x + 25, this.table.location.y - 20);

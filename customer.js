@@ -26,6 +26,7 @@ class customer extends person {
     this.timerstarted = false;
     this.hasRated = false;
     this.leavepos = createVector(625, 760);
+    this.isRating = random(0,100) > 60
   }
   //parent has draw
   // method to put the customer in the correct order when they line up to order food
@@ -62,7 +63,7 @@ class customer extends person {
   //a vector is passed in
   movetochair(chair) {
     // if you have ordered and haven't sat down run code
-    if (this.ordered === true && this.seated === false)
+    if (this.ordered === true && this.seated === false){
       //go to your chair
       this.destination = chair;
     this.savechair = chair;
@@ -71,7 +72,7 @@ class customer extends person {
     if (dist(this.pos.x, this.pos.y, chair.x, chair.y) < 5) {
       this.seated = true;
     }
-  }
+  }}
   //list of the food is passed in
   lfmyfood(listf) {
     //if you not carrying a food and you've sat down at your chair run code
@@ -95,7 +96,7 @@ class customer extends person {
   // method to pick p food
   pickfood() {
     //if your food exists run code
-    if (this.food !== null) {
+    if (this.food !== null && this.carrying === false && this.food.ready === true) {
       //if your at your food, set carrying to be  true and pay the store a little bit
       if (dist(this.pos.x, this.pos.y, this.food.pos.x, this.food.pos.y) < 10) {
         this.carrying = true;
@@ -177,12 +178,8 @@ class customer extends person {
       this.food.eat = true;
     }
   }
-  eatingfood() {
-    if (this.food.eat === true) {
-      this.food.fulleaten = true;
-    }
-  }
-  finishedeating(listc) {
+ 
+  finishedeating(listc,listf) {
     if (this.food !== null) {
       if (this.food.fulleaten === true) {
         this.destination = this.leavepos;

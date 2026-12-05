@@ -72,7 +72,11 @@ function getMoney() {
 }
 
 function review(num) {
-  reviewList.push(new ReviewC(num, 1035, random(425, 700)));
+  for (let i = 0; i < reviewList.length; i++){
+    reviewList[i].y += 120
+    reviewList[i].maxY = 775 - reviewList[i].y
+  }
+  reviewList.push(new ReviewC(num, 1035, 420));
 }
 
 function updateGUI() {

@@ -1,4 +1,5 @@
 class table extends furniture {
+  // The tables in the restaurant
   constructor(l, tn, id) {
     super(l);
     this.tableNumber = tn;
@@ -16,6 +17,7 @@ class table extends furniture {
       this.exist = false;
     }
   }
+  // Checks to ensure that if a customer is already at that table, no one goes to it. This is because most people don't sit beside someone random at a empty restaurant
   checktaken(listc){
     this.pplhere = false;
     for(let i = 0; i < listc.length; i++){

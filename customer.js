@@ -203,18 +203,28 @@ class customer extends person {
         //move to the exit
         this.destination = this.leavepos;
         super.movement();
-        //at the exist splice youself from the cutomer list
         if (
           dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
           5
-        ) {
-          listc.splice(listc.indexOf(this), 1);
-        }
-        //rate the food
-        if (this.isRating === true && this.hasRated === true){
+        ) { 
+          //rate the food
+          if (this.isRating === true && this.hasRated === true){
           ratingList.push(this.rating)
           review(this.rating)
           this.isRating = false}
+          // Remove the customer's food and make sure it can actually be removed
+          let foodIndex = listf.indexOf(this.food)
+          if (foodIndex !== -1)
+          {
+            listf.splice(foodIndex,1);}
+
+          //Remove the customer and make sure they can actually be removed
+          let customerIndex = listc.indexOf(this)
+          if (customerIndex !== -1){
+          listc.splice(customerIndex, 1);}
+        }
+        
+      
       }
     }
   }
@@ -246,17 +256,19 @@ class customer extends person {
           employeeList[i].clearOrder();
         }
       }
-      //remove this cutsomer from the list
-      listc.splice(listc.indexOf(this), 1);
+      //safety check and remove this cutsomer from the list
+       let customerIndex = listc.indexOf(this)
+       if (customerIndex !== -1){
+      listc.splice(customerIndex, 1);}
     }
   }
-//samething as check tables but for chairs- input 1 int and 2 list
+//same thing as check tables but for chairs- input 1 int and 2 list
   checkchairs(numchairs, listc, listf) {
     //its the same function, idk why im commenting
     if (this.table === undefined || this.chair === undefined) {
       return;
     }
-    //only diifance is that it checks if your chair is greater than params.chairs
+    //only diiference is that it checks if your chair is greater than params.chairs
     if (this.chair > numchairs && this.id !== undefined) {
       for (let i = listf.length - 1; i >= 0; i--) {
         if (listf[i] === undefined || this.id === listf[i].id) {
@@ -271,7 +283,10 @@ class customer extends person {
           employeeList[i].clearOrder();
         }
       }
-      listc.splice(listc.indexOf(this), 1);
+      //safety check and remove customer
+       let customerIndex = listc.indexOf(this)
+       if (customerIndex !== -1){
+      listc.splice(customerIndex, 1);}
     }
   }
   //set spped to 0

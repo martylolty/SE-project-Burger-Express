@@ -252,7 +252,7 @@ class customer extends person {
           employeeList[i].order !== null &&
           employeeList[i].order.id === this.id
         ) {
-          //if the order, idk how to explain this one just read the employee commments if you want to know what happens
+          //commenteed in employee class 
           employeeList[i].clearOrder();
         }
       }

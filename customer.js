@@ -152,8 +152,14 @@ class customer extends person {
       } else {
         patienceRating = 1;
       }
+
+      //qualiy of food affects rating
       let qualityRating = map(this.food.foodQuality, 0, 100, 1, 5);
-      this.rating = round((patienceRating + qualityRating) / 2);
+
+      //higher prices affect rating
+      let priceRating = map(params.priceFood, 1, 30, 5, 1);
+      
+      this.rating = round((patienceRating + qualityRating + priceRating) / 3);
       this.hasRated = true;
     }
   }

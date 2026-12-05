@@ -331,7 +331,7 @@ class Employee extends person {
         this.state = "wandering";
         return;
       }
-    }
+    
     //draw the background of the cooking progress bar
     fill(255, 0, 0);
     rect(this.pos.x - 15, this.pos.y - 30, 30, 10);
@@ -345,8 +345,6 @@ class Employee extends person {
     //draw the green part of the cooking progress bar
     fill(0, 255, 0);
     rect(this.pos.x - 15, this.pos.y - 30, this.cookLength, 10);
-
-    if (!this.pause) {
       //once the cooking progress is complete, create the food
       if (this.cookLength >= 30) {
         let customerStillHere = false;
@@ -417,6 +415,13 @@ class Employee extends person {
       this.ingredientTable.taken = false;
       this.ingredientTable = null;
     }
+
+    //remove the customers food from the global foods array
+    if (this.food !== null){
+      let foodIndex = foods.indexOf(this.food);
+      if (foodIndex !== -1)
+      {foods.splice(foodIndex,1);}
+      this.food = null;}
     //reset the employee's variables so they can get a new order
     this.wanderTarget = this.pickKitchenSpot();
     this.color = color(0, 0, 255);
@@ -428,7 +433,6 @@ class Employee extends person {
     this.cookLength = 0;
     this.state = "wandering";
     this.pauseTimer = 0;
-    this.food = null;
     this.cooking = false
     this.ingredientsCollected = false;
   }

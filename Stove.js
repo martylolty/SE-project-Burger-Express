@@ -1,3 +1,4 @@
+"use strict"
 class stove extends furniture{
   // The stoves of the restaurant that are used to make food
   constructor(l, sn){

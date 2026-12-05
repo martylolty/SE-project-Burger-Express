@@ -26,6 +26,8 @@ class customer extends person {
     this.timerstarted = false;
     this.hasRated = false;
     this.leavepos = createVector(625, 760);
+
+    //customers have a 40% chance of leaving a review 
     this.isRating = random(0,100) > 60
   }
   //parent has draw

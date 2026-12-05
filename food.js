@@ -35,10 +35,14 @@ class food1 {
     }
     pop();
   }
+  //eating function, it is to be noted that customers change this.eat into true
   eating() {
+    //if this.eat === true start eating
     if (this.eat === true) {
+      //slowly turn the food transparent
       this.alpha = lerp(this.alpha, 0, 0.01);
     }
+    //once it is transparent enough set fulleaten to true - this makes it so you stop displaying.
     if (this.alpha < 10) {
       this.fulleaten = true;
     }

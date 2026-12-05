@@ -7,6 +7,7 @@ class food1 {
     this.fulleaten = false;
     this.alpha = 300;
     this.foodQuality = 100;
+    this.pause = false;
   }
   // Displays food that looks like a burger. When a customer is eating it, it slowly fades to be transparent until its gone to simulate eating
   draw() {
@@ -38,7 +39,7 @@ class food1 {
   //eating function, it is to be noted that customers change this.eat into true
   eating() {
     //if this.eat === true start eating
-    if (this.eat === true) {
+    if (this.eat === true && this.pause === false) {
       //slowly turn the food transparent
       this.alpha = lerp(this.alpha, 0, 0.01);
     }
@@ -49,17 +50,10 @@ class food1 {
   }
   // Freezes or unfreezes eating animation to ensure the simulation is fully paused while customer is eating
   freeze(){
-    if(this.eat){
-      this.pause = true
-      this.alpha = lerp(this.alpha, 0.01, 0);
-      this.tracker++
-    }
+   this.pause = true
   }
 
   unfreeze(){
-    if(this.tracker > 0){
-      this.eat = true
-      this.pause = false
-    }
+    this.pause = false
   }
 }

@@ -1,31 +1,31 @@
 "use strict";
 // Furniture variables
-let tableCount = 0; // Total number of tables created
-let tableList = []; // List of all table objects
-let chairList = []; // List of all chair objects
-let stoveList = []; // List of all stove objects
-let ingredientList = []; // List of all ingredient station objects
+let tableCount = 0;
+let tableList = [];
+let chairList = [];
+let stoveList = [];
+let ingredientList = [];
 
 // Employee Variables
-let employeeList = []; // List of all employee objects
+let employeeList = [];
 
 // Customer variables
-let foods = []; // List of active food objects
+let foods = [];
 let ftemp;
-let customers = []; // List of active customer objects
+let customers = [];
 
 // Customer variables for calculations
-let totalcustomers = 8; // Target/max customer count threshold
+let totalcustomers = 8;
 let groups = 0;
 let groupsize;
-let spawnInterval = 25; // Base interval (in seconds) between customer spawns
-let lastSpawnTime = 0; // Timestamp of the last customer spawn
+let spawnInterval = 25;
+let lastSpawnTime = 0;
 
-// id's / tracking to help assign movement
-let foodid = 0; // Counter for assigning unique food IDs
-let customerid = 0; // Counter for assigning unique customer IDs
-let tableid = 0; // Current table ID being assigned
-let chairid; // Assigned chair ID
+//id's / tracking to help assign movement
+let foodid = 0;
+let customerid = 0;
+let tableid = 0;
+let chairid;
 let groupmembers = [];
 let tabletracker = 1;
 let chairtracker = 1;
@@ -33,27 +33,27 @@ let tempcustomer;
 
 // Variables used to create designs like spacing or tiles
 let xtile1,
-  ytile1 = 125; // Tile grid coordinates for first checkerboard layer
+  ytile1 = 125;
 let xtile2,
-  ytile2 = 150; // Tile grid coordinates for second checkerboard layer
-let column = 0; // Horizontal offset used when placing tables
-let tableSpace; // Vertical spacing used when placing tables
+  ytile2 = 150;
+let column = 0;
+let tableSpace;
 
 // Money and tracking for GUI or variables
-let Revenue = 0; // Total money earned from food
-let Expenses = 0; // Total money spent (e.g., employee wages)
-let Profit = 0; // Net profit (Revenue minus Expenses)
+let Revenue = 0;
+let Expenses = 0;
+let Profit = 0;
 let ratingList = [1]; // Stars with a rating of 1 to not let the first review skew the whole rating system, many other review sites do the same sometimes
-let employeePayTime = 0; // Timestamp of the last employee wage payout
-let countI = 0; // Total remaining ingredients across active ingredient tables
-let reviewList = []; // List of active review popups/objects
-let rushHour = 1; // Multiplier when rush hour is active
-let dayShift = 1; // Bonus factor when daytime is active
+let employeePayTime = 0;
+let countI = 0;
+let reviewList = [];
+let rushHour = 1;
+let dayShift = 1;
 
 // GUI pausing variables
 let pauseGUI;
-let paused = false; // Whether the simulation is currently paused
-let pauseName = "Pause"; // Label toggled between Pause and Resume
+let paused = false;
+let pauseName = "Pause";
 
 // Reviews people can leave if they decide on a 1 star rating
 let star1 = [
@@ -117,8 +117,9 @@ const params = {
   dayTime: true,
   rushHour: false,
 
-  // Toggles simulation pause state and freezes/unfreezes active entities
+  //method to pause or resume the simulation
   pause: function pause() {
+    //if the simulation isn't paused, pause everything
     if (paused == false) {
       paused = true;
       pauseName = "Resume";
@@ -134,6 +135,7 @@ const params = {
       for (let i = 0; i < reviewList.length; i++) {
         reviewList[i].freeze();
       }
+      //if the simulation is already paused, unpause everything
     } else if (paused == true) {
       paused = false;
       pauseName = "Pause";
@@ -155,64 +157,67 @@ const params = {
     print(paused);
   },
 
-  // Clears all current customers, employee orders, and active foods
+  //method to remove all current customers and their food
   clear: function clearCustomers() {
+    //remove all customers from the customer list
     customers = [];
 
+    //loop through employees and clear any orders they currently have
     for (let i = 0; i < employeeList.length; i++) {
       employeeList[i].clearOrder();
     }
 
+    //remove all food from the restaurant
     foods = [];
   },
 
-  // Loads preset restaurant layout 1
+  //method to load the first restaurant layout
   demo1: function demo1() {
     layout1();
   },
 
-  // Loads preset restaurant layout 2
+  //method to load the second restaurant layout
   demo2: function demo2() {
     layout2();
   },
 
-  // Loads preset restaurant layout 3
+  //method to load the third restaurant layout
   demo3: function demo3() {
     layout3();
   },
 
-  // Loads preset restaurant layout 4
+  //method to load the fourth restaurant layout
   demo4: function demo4() {
     layout4();
   },
 
-  // Loads preset restaurant layout 5
+  //method to load the fifth restaurant layout
   demo5: function demo5() {
     layout5();
   },
 
-  // Loads preset restaurant layout 6
+  //method to load the sixth restaurant layout
   demo6: function demo6() {
     layout6();
   },
 };
 
+//method to set up the canvas, GUI, and all restaurant objects
 function setup() {
   createCanvas(1600, 800);
 
-  // Furniture GUI
+  //create the GUI folder for changing the amount of furniture
   let furn = gui.addFolder("Furniture");
   furn.add(params, "tables", 1, 12, 1).name("Tables");
   furn.add(params, "chairs", 1, 4, 1).name("Chairs per table");
   furn.add(params, "stoves", 1, 6, 1).name("Stoves");
 
-  // Random customization of business to make it match your business better
+  //create the GUI folder for customizing the restaurant
   let custom = gui.addFolder("Customization");
   custom.add(params, "name").name("Business Name");
   custom.addColor(params, "wall").name("Wall Colour");
   custom.add(params, "dayTime").name("Day Time");
-
-  // GUI changes that have impact on business
+  //create the GUI folder for management decisions that affect the business
   let manage = gui.addFolder("Management Decisions");
   manage.add(params, "priceFood", 1, 30, 0.05).name("Price of Food");
   manage.add(params, "workerPay", 17).name("Worker Wage");
@@ -224,7 +229,7 @@ function setup() {
   pauseGUI = manage.add(params, "pause").name(pauseName); // A variable to make the name change in the middle of the simulation
   manage.add(params, "clear").name("Kick Current Customers");
 
-  // Demo presets for kinds of restaurants
+  //create the GUI folder for loading different restaurant presets
   let demos = gui.addFolder("Demo Restaurants");
   demos.add(params, "demo1").name("Burger Express"); // The Original
   demos.add(params, "demo2").name("Mc Donalds"); // Random Alternative
@@ -271,13 +276,14 @@ function setup() {
   }
 }
 
+//method that runs every frame and updates the restaurant
 function draw() {
-  // Calculation for profit
+  //calculate profit by subtracting expenses from revenue
   Profit = Revenue - Expenses;
 
-  // Restaurant Designs
+  //draw the restaurant and its surroundings
 
-  // Outside grass
+  //draw the outside grass
   textAlign(CENTER);
   if (params.dayTime) {
     background("#BCFF64");
@@ -285,19 +291,19 @@ function draw() {
     background("#93c157");
   }
 
-  // Walls of business
+  //draw the walls of the business
   fill(params.wall);
   rect(0, 100, 1300, height);
 
-  // Floor of business
+  //draw the main floor of the restaurant
   fill("#899778");
   rect(25, 125, 675, 650);
 
-  // Kitchen floor
+  //draw the kitchen floor
   fill(0);
   rect(700, 125, 300, 650);
 
-  // Kitchen tiles checkerboard design
+  //draw the kitchen tiles in a checkerboard pattern
   fill(255);
   for (let i = 0; i < 13; i++) {
     let xtile1 = 700;
@@ -336,19 +342,19 @@ function draw() {
   fill(50, 50, 255, 100);
   rect(675, 200, 25, 200);
 
-  // Business Information box on the side of the screen
+  //draw the business information box on the side of the screen
 
-  // Text of name of restaurant and info
+  //display the restaurant name and management information
   fill(255);
   rect(1025, 125, 250, 650);
   fill(0);
   text(`${params.name}\nManagement Info`, 1150, 150);
 
-  // Stars of restaurant
+  //display the restaurant's rating stars
   textSize(50);
   text(`*****`, 1150, 230);
 
-  // Box that covers stars to create an illusion of showing your current rating
+  //calculate the average rating and cover part of the stars to show it visually
   fill(255);
   strokeWeight(0);
   let ratings = 0;
@@ -363,13 +369,13 @@ function draw() {
   rect(1220, 183, -20 - blocker * 20, 30);
   strokeWeight(1);
 
-  // Calculation for ingredients left for existing stations
+  //calculate how many ingredients are left across the active ingredient tables
   let countI = 0;
   for (let i = 0; i < params.recipe; i++) {
     countI += ingredientList[i].count();
   }
 
-  // Text under the rating stars
+  //display the restaurant's current information and statistics
   fill(0);
   textSize(20);
   text(`Rating = ${ratings}`, 1150, 240); // Actual rating value since visuals can be misleading
@@ -380,7 +386,7 @@ function draw() {
   text(`Customers = ${customers.length}`, 1150, 375); // Customers in the restaurant
   text(`Ingredients Left = ${countI}`, 1150, 400); // How many ingredients ar eleft on every exist table
 
-  // Road and yellow broken line
+  //draw the road and its yellow broken line
   if (params.dayTime) {
     // Day time road is brighter
     fill("#899778");
@@ -399,29 +405,30 @@ function draw() {
     }
   }
 
-  // Displays tables if they exist
+  //display all tables that currently exist
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].display();
   }
   setchairid(chairList);
   settablechairid(customers);
 
-  // Displays chairs if they exist
+  //display all chairs that currently exist
   for (let i = 0; i < chairList.length; i++) {
     chairList[i].display();
   }
 
-  // Displays stoves if they exist
+  //display all stoves that currently exist
   for (let i = 0; i < stoveList.length; i++) {
     stoveList[i].display();
   }
 
-  // Displays ingredient table if they exist
+  //display all ingredient tables that currently exist
   for (let i = 0; i < ingredientList.length; i++) {
     ingredientList[i].display();
   }
 
-  // Customer methods
+  //run the customer methods for every customer
+  //loop backwards because customers can be removed from the list while the loop is running
   for (let i = customers.length - 1; i >= 0; i--) {
     fill("red");
     tempcustomer = customers[i];
@@ -434,15 +441,17 @@ function draw() {
     customers[i].moveback();
     customers[i].eatfood();
     customers[i].reposfood();
-    // Skip remaining checks if this customer was removed during an earlier step
+    //if the customer was removed or the list changed, skip the rest of this loop
     if (tempcustomer !== customers[i]) {
       continue;
     }
     customers[i].finishedeating(customers, foods);
+    //check again in case the customer was removed after finishing eating
     if (tempcustomer !== customers[i]) {
       continue;
     }
     customers[i].checkchairs(params.chairs, customers, foods);
+    //check again in case the customer was removed after checking their chairs
     if (tempcustomer !== customers[i]) {
       continue;
     }
@@ -452,27 +461,27 @@ function draw() {
     }
   }
 
-  // Moves customers toward their assigned chairs
+  //assign customers to their chairs and move them to their assigned spots
   movetosetchair(customers, chairList);
 
-  // Updates table occupancy status
+  //check which tables are currently being used
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].checktaken(customers);
   }
 
-  // Draws and updates active food items
+  //loop through all the food and run its methods
   for (let i = 0; i < foods.length; i++) {
     foods[i].draw();
     foods[i].eating();
   }
 
-  // Draws and updates active employees
+  //loop through all employees and run their methods
   for (let i = 0; i < employeeList.length; i += 1) {
     employeeList[i].draw();
     employeeList[i].update();
   }
 
-  // Draws active reviews and removes finished ones
+  //loop backwards through reviews so finished reviews can be removed
   for (let i = reviewList.length - 1; i >= 0; i--) {
     reviewList[i].display();
     if (reviewList[i].finished) {
@@ -480,7 +489,7 @@ function draw() {
     }
   }
 
-  // Employee Salary payment calculation
+  //calculate and pay employee salaries at the selected time interval
   if (!paused) {
     if (millis() - employeePayTime > params.timePay * 1000) {
       Expenses += params.workerPay * params.employees;
@@ -489,15 +498,17 @@ function draw() {
     }
   }
 
-  // Customers coming in intervals
+  //calculate how often new customers should arrive
   let sRating = map(ratings, 1, 5, 1, 2);
 
+  //if rush hour is on, increase the rate that customers arrive
   if (params.rushHour) {
     rushHour = 2;
   } else {
     rushHour = 1;
   }
 
+  //if it is daytime, change the customer arrival calculation
   if (params.dayTime) {
     dayShift = 1;
   } else {
@@ -520,17 +531,21 @@ function draw() {
   }
 }
 
-// Testing Features
+//method for testing different features using the keyboard
 function keyPressed() {
+  //press q to create a 5 star review
   if (key === "q") {
     review(5);
   }
+  //press w to create a 1 star review
   if (key === "w") {
     review(1);
   }
+  //press a to test adding money
   if (key === "a") {
     getMoney();
   }
+  //press s to test subtracting money from profit
   if (key === "s") {
     Profit = Profit - 50;
   }

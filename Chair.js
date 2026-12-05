@@ -1,3 +1,4 @@
+"use strict"
 class chair extends furniture {
   constructor(l, t,id) {
     super(l);

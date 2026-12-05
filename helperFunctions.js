@@ -137,7 +137,6 @@ function layout1() {
 
   // Sets the restaurant's management settings
   params.priceFood = 10;
-  params.drivethru = false;
   params.employees = 2;
   params.workerSpeed = 1;
   params.recipe = 1;
@@ -162,7 +161,6 @@ function layout2() {
 
   // Sets the restaurant's management settings
   params.priceFood = 12;
-  params.drivethru = true;
   params.employees = 4;
   params.workerSpeed = 1;
   params.recipe = 1;
@@ -187,7 +185,6 @@ function layout3() {
 
   // Sets the restaurant's management settings
   params.priceFood = 30;
-  params.drivethru = true;
   params.employees = 6;
   params.workerSpeed = 3;
   params.recipe = 5;
@@ -212,7 +209,6 @@ function layout4() {
 
   // Sets the restaurant's management settings
   params.priceFood = 5;
-  params.drivethru = false;
   params.employees = 1;
   params.workerSpeed = 1;
   params.recipe = 1;
@@ -237,7 +233,6 @@ function layout5() {
 
   // Sets the restaurant's management settings
   params.priceFood = 20;
-  params.drivethru = false;
   params.employees = 1;
   params.workerSpeed = 1;
   params.recipe = 5;
@@ -262,7 +257,6 @@ function layout6() {
 
   // Sets the restaurant's management settings
   params.priceFood = 20;
-  params.drivethru = false;
   params.employees = 6;
   params.workerSpeed = 1;
   params.recipe = 5;

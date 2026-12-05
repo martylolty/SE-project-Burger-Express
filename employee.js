@@ -41,7 +41,7 @@ class Employee extends person {
   }
   //method to check if the employee can move to a certain location
   canMoveTo(x, y) {
-    if (!this.pause) {
+   
       //loop through all the stoves
       for (let stove of stoveList) {
         //checks if the location overlaps with any stove
@@ -56,7 +56,7 @@ class Employee extends person {
       }
       return true;
     }
-  }
+  
 
   //method to move the employee while avoiding stoves
   moveSafely(direction) {

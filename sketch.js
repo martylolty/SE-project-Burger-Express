@@ -95,7 +95,7 @@ let star5 = [
   "The service was so quick! The food was also good! *****",
   "I loved the quick and fast customer service! *****",
   "Food was delicious, and service was very quick. I only expected the fast service, but the food quality was very nice! *****",
-  "Wow, that owner, Ruhai Wang, was so hot!!! *****",
+  "Wow, that owner was so cool!!! *****",
 ];
 
 // GUI
@@ -379,7 +379,7 @@ function draw() {
   fill(0);
   textSize(20);
   text(`Rating = ${ratings}`, 1150, 240); // Actual rating value since visuals can be misleading
-  text(`Reviews = ${reviewList.length}`, 1150, 275); // Amount of reviews
+  text(`Reviews = ${ratingList.length - 1}`, 1150, 275); // Amount of reviews
   text(`Revenue = $${round(Revenue * 1000) / 1000}`, 1150, 300); // Revenue is total money made
   text(`Expenses = $${round(Expenses * 1000) / 1000}`, 1150, 325); // How much money is spend
   text(`Profit = $${round(Profit * 1000) / 1000}`, 1150, 350); // How much money you made total after expenses are calculated

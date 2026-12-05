@@ -82,6 +82,7 @@ function updateGUI() {
 }
 
 function layout1() {
+  params.clear();
   params.tables = 4;
   params.chairs = 4;
   params.stoves = 1;
@@ -100,6 +101,7 @@ function layout1() {
 }
 
 function layout2() {
+  params.clear();
   params.tables = 6;
   params.chairs = 4;
   params.stoves = 2;
@@ -118,6 +120,7 @@ function layout2() {
 }
 
 function layout3() {
+  params.clear();
   params.tables = 12;
   params.chairs = 4;
   params.stoves = 6;
@@ -136,6 +139,7 @@ function layout3() {
 }
 
 function layout4() {
+  params.clear();
   params.tables = 1;
   params.chairs = 1;
   params.stoves = 1;
@@ -154,6 +158,7 @@ function layout4() {
 }
 
 function layout5() {
+  params.clear();
   params.tables = 12;
   params.chairs = 4;
   params.stoves = 6;
@@ -172,6 +177,7 @@ function layout5() {
 }
 
 function layout6() {
+  params.clear();
   params.tables = 12;
   params.chairs = 4;
   params.stoves = 6;

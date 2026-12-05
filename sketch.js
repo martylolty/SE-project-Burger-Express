@@ -519,7 +519,7 @@ function draw() {
   if (!paused) {
     if (
       millis() - lastSpawnTime >
-      (spawnInterval * 1000) / (ratings * rushHour + dayShift)
+      (spawnInterval * 1000) / (sRating * rushHour + dayShift)
     ) {
       totalcustomers += 1;
       if (customers.length < totalcustomers) {

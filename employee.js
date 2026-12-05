@@ -419,6 +419,7 @@ class Employee extends person {
     this.state = "wandering";
     this.pauseTimer = 0;
     this.food = null;
+    this.cooking = false
     this.ingredientsCollected = false;
   }
   //method to stop the employee from moving or cooking

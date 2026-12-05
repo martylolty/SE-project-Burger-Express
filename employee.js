@@ -321,7 +321,7 @@ class Employee extends person {
 
   //method to cook the customer's food
   makeFood() {
-    if (!this.pause) {
+   
       //if the stove doesn't exist anymore, stop cooking and make it available again
       if (this.stove === null || !this.stove.exist) {
         if (this.stove !== null) {
@@ -336,16 +336,19 @@ class Employee extends person {
     fill(255, 0, 0);
     rect(this.pos.x - 15, this.pos.y - 30, 30, 10);
 
+    //draw the green part of the cooking progress bar
+    fill(0, 255, 0);
+    rect(this.pos.x - 15, this.pos.y - 30, this.cookLength, 10);
+    if (!this.pause){
     //increase the cooking progress until the food is ready
     if (this.cookLength < 30) {
       this.cookLength += this.cookSpeed;
       this.cooking = true
     }
 
-    //draw the green part of the cooking progress bar
-    fill(0, 255, 0);
-    rect(this.pos.x - 15, this.pos.y - 30, this.cookLength, 10);
+    
       //once the cooking progress is complete, create the food
+     
       if (this.cookLength >= 30) {
         let customerStillHere = false;
         //loop through the customers to check if the customer who placed the order still exists
@@ -372,7 +375,7 @@ class Employee extends person {
         this.time = millis();
         this.cookLength = 0;
       }
-    }
+     }
   }
 
   //method to deliver the completed food to the customer

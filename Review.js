@@ -1,3 +1,4 @@
+"use strict"
 class ReviewC {
   // Reviews pop up  in the management bar with different results depending on how the customer rates the service
   constructor(star, x, y) {

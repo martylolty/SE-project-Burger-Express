@@ -45,7 +45,6 @@ let Expenses = 0;
 let Profit = 0;
 let ratingList = [1]; // Stars with a rating of 1 to not let the first review skew the whole rating system, many other review sites do the same sometimes
 let employeePayTime = 0;
-let countI = 0;
 let reviewList = [];
 let rushHour = 1;
 let dayShift = 1;
@@ -90,7 +89,7 @@ let star4 = [
   "The place was nice, and so was the food, but they should add cats as a theme. ****",
 ];
 
-// Reviews people can leave if they decide on a 4 star rating
+// Reviews people can leave if they decide on a 5 star rating
 let star5 = [
   "The service was so quick! The food was also good! *****",
   "I loved the quick and fast customer service! *****",
@@ -154,7 +153,6 @@ const params = {
     }
     pauseGUI.name(pauseName);
     updateGUI();
-    print(paused);
   },
 
   //method to remove all current customers and their food

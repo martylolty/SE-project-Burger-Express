@@ -414,7 +414,10 @@ class Employee extends person {
     this.wanderTarget = this.pickKitchenSpot();
     this.color = color(0, 0, 255);
     this.time = millis();
-    this.order = null;
+     if (this.order !== null){
+      this.order.assigned = false
+      this.order = null
+    }
     this.cookLength = 0;
     this.state = "wandering";
     this.pauseTimer = 0;

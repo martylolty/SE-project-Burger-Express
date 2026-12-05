@@ -1,4 +1,4 @@
-"use strict"
+"use strict";
 class Employee extends person {
   constructor(posx, posy, empNumber) {
     super(posx, posy);

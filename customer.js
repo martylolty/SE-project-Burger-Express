@@ -220,8 +220,8 @@ class customer extends person {
   }
   //method to erase customer from the list if you remove tables, inputs one int and 2 lists
     checktables(numtable, listc, listf) {
-      //checks if the customer actually has a table or chair
-    if (this.table === undefined || this.savechair === null) {
+      //checks if the customer actually has a table 
+    if (this.table === undefined) {
       //if they don't they this code shouldn't apply to them
       return;
     }
@@ -253,7 +253,7 @@ class customer extends person {
 //samething as check tables but for chairs- input 1 int and 2 list
   checkchairs(numchairs, listc, listf) {
     //its the same function, idk why im commenting
-    if (this.table === undefined || this.savechair === null) {
+    if (this.table === undefined || this.chair === undefined) {
       return;
     }
     //only diifance is that it checks if your chair is greater than params.chairs

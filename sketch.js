@@ -545,6 +545,6 @@ function keyPressed() {
   }
   //press s to test subtracting money from profit
   if (key === "s") {
-    Profit = Profit - 50;
+    Expenses += 50
   }
 }

@@ -93,7 +93,7 @@ class customer extends person {
       }
     }
   }
-  // method to pick p food
+  // method to pick up food
   pickfood() {
     //if your food exists run code
     if (this.food !== null && this.carrying === false && this.food.ready === true) {
@@ -104,19 +104,25 @@ class customer extends person {
       }
     }
   }
+  //method to carry food
   carryfood() {
+    //checks if you are carrying a food and if that hasnt been eaten
     if (this.carrying === true && this.food.eat === false) {
+      //make your food follew you
       this.food.pos.x = this.pos.x;
       this.food.pos.y = this.pos.y - 25;
     }
   }
+  //method to make customers move make to their chair
   moveback() {
+    //if they have sat down, and are carrying, and customers have a food, and if that food cannot be eaten , run code
     if (
       this.seated === true &&
       this.carrying === true &&
       this.food !== null &&
       this.food.eat === false
     ) {
+      //move back to your chair
       this.destination = this.savechair;
       super.movement();
     }
@@ -148,9 +154,13 @@ class customer extends person {
       this.hasRated = true;
     }
   }
+  //method to move food on the table
   reposfood() {
+    //if you have a chair and food run code
     if (this.savechair !== null && this.food !== null) {
+      //if that food can be eaten run code
       if (this.food.eat === true) {
+        //checks what chair the customer has and shiftts the food a little to go on the table
         if (this.chair === 1) {
           this.food.pos.y = this.pos.y + 25;
         }
@@ -168,28 +178,36 @@ class customer extends person {
       }
     }
   }
+  //method to start eating the food
   eatfood() {
+    //if you are carrying food, and if the food exists, and you are at your chair, and if you have sat down before, run code
     if (
       this.carrying === true &&
       this.food !== null &&
       dist(this.pos.x, this.pos.y, this.savechair.x, this.savechair.y) < 5 &&
       this.seated === true
     ) {
+      //communitcate to the food that you have begun eating
       this.food.eat = true;
     }
   }
- 
+ //method to leave the restaurant after customer is done eating
   finishedeating(listc,listf) {
+    //checks if the customer actually has a food that exist
     if (this.food !== null) {
+      //checks if the food is fully eaten
       if (this.food.fulleaten === true) {
+        //move to the exit
         this.destination = this.leavepos;
         super.movement();
+        //at the exist splice youself from the cutomer list
         if (
           dist(this.pos.x, this.pos.y, this.destination.x, this.destination.y) <
           5
         ) {
           listc.splice(listc.indexOf(this), 1);
         }
+        //rate the food
         if (this.isRating === true && this.hasRated === true){
           ratingList.push(this.rating)
           review(this.rating)
@@ -197,32 +215,45 @@ class customer extends person {
       }
     }
   }
+  //method to erase customer from the list if you remove tables, inputs one int and 2 lists
     checktables(numtable, listc, listf) {
+      //checks if the customer actually has a table or chair
     if (this.table === undefined || this.savechair === null) {
+      //if they don't they this code shouldn't apply to them
       return;
     }
+      //checks if customer's assigned table is higher than what is accpted for now, also checks if the customer has a working id
     if (this.table > numtable && this.id !== undefined) {
+      //loop through the food backwards, it is done backwards to prevent listf[i] === undefined since we are removing things form listf
       for (let i = listf.length - 1; i >= 0; i--) {
+        //find the food that shares its id with customer or if the thing that is that the index is undefined
         if (listf[i] === undefined || this.id === listf[i].id) {
+          //splice it for the list
           listf.splice(i, 1);
         }
       }
+      //loop through employees
       for (let i = 0; i < employeeList.length; i++) {
+        //checks if the employye has an order and if that order is this customers order
         if (
           employeeList[i].order !== null &&
           employeeList[i].order.id === this.id
         ) {
+          //if the order, idk how to explain this one just read the employee commments if you want to know what happens
           employeeList[i].clearOrder();
         }
       }
+      //remove this cutsomer from the list
       listc.splice(listc.indexOf(this), 1);
     }
   }
-
+//samething as check tables but for chairs- input 1 int and 2 list
   checkchairs(numchairs, listc, listf) {
+    //its the same function, idk why im commenting
     if (this.table === undefined || this.savechair === null) {
       return;
     }
+    //only diifance is that it checks if your chair is greater than params.chairs
     if (this.chair > numchairs && this.id !== undefined) {
       for (let i = listf.length - 1; i >= 0; i--) {
         if (listf[i] === undefined || this.id === listf[i].id) {
@@ -240,10 +271,11 @@ class customer extends person {
       listc.splice(listc.indexOf(this), 1);
     }
   }
+  //set spped to 0
   freeze() {
     this.speed = 0;
   }
-
+//return speed back to normal
   unfreeze() {
     this.speed = this.savedSpeed;
   }

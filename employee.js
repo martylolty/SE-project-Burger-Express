@@ -360,7 +360,7 @@ class Employee extends person {
         foods.push(this.food);
         //calculate the food quality based on the employee's speed
         this.food.foodQuality = 100 - params.workerSpeed * round(random(2, 12));
-        console.log(this.food.foodQuality);
+       
         //change the employee's state to complete and make the stove available again
         this.state = "complete";
         this.stove.taken = false;

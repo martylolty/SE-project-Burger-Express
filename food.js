@@ -8,6 +8,7 @@ class food1 {
     this.alpha = 300;
     this.foodQuality = 100;
   }
+  // Displays food that looks like a burger. When a customer is eating it, it slowly fades to be transparent until its gone to simulate eating
   draw() {
     push();
     if (this.eat) {
@@ -42,7 +43,7 @@ class food1 {
       this.fulleaten = true;
     }
   }
-  
+  // Freezes or unfreezes eating animation to ensure the simulation is fully paused while customer is eating
   freeze(){
     if(this.eat){
       this.pause = true

@@ -1,31 +1,31 @@
 "use strict";
 // Furniture variables
-let tableCount = 0;
-let tableList = [];
-let chairList = [];
-let stoveList = [];
-let ingredientList = [];
+let tableCount = 0; // Total number of tables created
+let tableList = []; // List of all table objects
+let chairList = []; // List of all chair objects
+let stoveList = []; // List of all stove objects
+let ingredientList = []; // List of all ingredient station objects
 
 // Employee Variables
-let employeeList = [];
+let employeeList = []; // List of all employee objects
 
 // Customer variables
-let foods = [];
+let foods = []; // List of active food objects
 let ftemp;
-let customers = [];
+let customers = []; // List of active customer objects
 
 // Customer variables for calculations
-let totalcustomers = 8;
+let totalcustomers = 8; // Target/max customer count threshold
 let groups = 0;
 let groupsize;
-let spawnInterval = 25;
-let lastSpawnTime = 0;
+let spawnInterval = 25; // Base interval (in seconds) between customer spawns
+let lastSpawnTime = 0; // Timestamp of the last customer spawn
 
-//id's / tracking to help assign movement
-let foodid = 0;
-let customerid = 0;
-let tableid = 0;
-let chairid;
+// id's / tracking to help assign movement
+let foodid = 0; // Counter for assigning unique food IDs
+let customerid = 0; // Counter for assigning unique customer IDs
+let tableid = 0; // Current table ID being assigned
+let chairid; // Assigned chair ID
 let groupmembers = [];
 let tabletracker = 1;
 let chairtracker = 1;
@@ -33,27 +33,27 @@ let tempcustomer;
 
 // Variables used to create designs like spacing or tiles
 let xtile1,
-  ytile1 = 125;
+  ytile1 = 125; // Tile grid coordinates for first checkerboard layer
 let xtile2,
-  ytile2 = 150;
-let column = 0;
-let tableSpace;
+  ytile2 = 150; // Tile grid coordinates for second checkerboard layer
+let column = 0; // Horizontal offset used when placing tables
+let tableSpace; // Vertical spacing used when placing tables
 
 // Money and tracking for GUI or variables
-let Revenue = 0;
-let Expenses = 0;
-let Profit = 0;
+let Revenue = 0; // Total money earned from food
+let Expenses = 0; // Total money spent (e.g., employee wages)
+let Profit = 0; // Net profit (Revenue minus Expenses)
 let ratingList = [1]; // Stars with a rating of 1 to not let the first review skew the whole rating system, many other review sites do the same sometimes
-let employeePayTime = 0;
-let countI = 0;
-let reviewList = [];
-let rushHour = 1;
-let dayShift = 1;
+let employeePayTime = 0; // Timestamp of the last employee wage payout
+let countI = 0; // Total remaining ingredients across active ingredient tables
+let reviewList = []; // List of active review popups/objects
+let rushHour = 1; // Multiplier when rush hour is active
+let dayShift = 1; // Bonus factor when daytime is active
 
 // GUI pausing variables
 let pauseGUI;
-let paused = false;
-let pauseName = "Pause";
+let paused = false; // Whether the simulation is currently paused
+let pauseName = "Pause"; // Label toggled between Pause and Resume
 
 // Reviews people can leave if they decide on a 1 star rating
 let star1 = [
@@ -117,6 +117,7 @@ const params = {
   dayTime: true,
   rushHour: false,
 
+  // Toggles simulation pause state and freezes/unfreezes active entities
   pause: function pause() {
     if (paused == false) {
       paused = true;
@@ -154,6 +155,7 @@ const params = {
     print(paused);
   },
 
+  // Clears all current customers, employee orders, and active foods
   clear: function clearCustomers() {
     customers = [];
 
@@ -164,26 +166,32 @@ const params = {
     foods = [];
   },
 
+  // Loads preset restaurant layout 1
   demo1: function demo1() {
     layout1();
   },
 
+  // Loads preset restaurant layout 2
   demo2: function demo2() {
     layout2();
   },
 
+  // Loads preset restaurant layout 3
   demo3: function demo3() {
     layout3();
   },
 
+  // Loads preset restaurant layout 4
   demo4: function demo4() {
     layout4();
   },
 
+  // Loads preset restaurant layout 5
   demo5: function demo5() {
     layout5();
   },
 
+  // Loads preset restaurant layout 6
   demo6: function demo6() {
     layout6();
   },
@@ -395,7 +403,7 @@ function draw() {
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].display();
   }
-  setchairid(chairList)
+  setchairid(chairList);
   settablechairid(customers);
 
   // Displays chairs if they exist
@@ -414,7 +422,7 @@ function draw() {
   }
 
   // Customer methods
-  for (let i = customers.length - 1; i>= 0; i--) {
+  for (let i = customers.length - 1; i >= 0; i--) {
     fill("red");
     tempcustomer = customers[i];
     customers[i].draw();
@@ -426,6 +434,7 @@ function draw() {
     customers[i].moveback();
     customers[i].eatfood();
     customers[i].reposfood();
+    // Skip remaining checks if this customer was removed during an earlier step
     if (tempcustomer !== customers[i]) {
       continue;
     }
@@ -443,36 +452,42 @@ function draw() {
     }
   }
 
+  // Moves customers toward their assigned chairs
   movetosetchair(customers, chairList);
 
+  // Updates table occupancy status
   for (let i = 0; i < tableList.length; i++) {
     tableList[i].checktaken(customers);
   }
 
+  // Draws and updates active food items
   for (let i = 0; i < foods.length; i++) {
     foods[i].draw();
     foods[i].eating();
   }
 
+  // Draws and updates active employees
   for (let i = 0; i < employeeList.length; i += 1) {
     employeeList[i].draw();
     employeeList[i].update();
   }
 
-  for (let i = reviewList.length  - 1; i >= 0; i--) {
+  // Draws active reviews and removes finished ones
+  for (let i = reviewList.length - 1; i >= 0; i--) {
     reviewList[i].display();
-    if (reviewList[i].finished){
-      reviewList.splice(i,1)
+    if (reviewList[i].finished) {
+      reviewList.splice(i, 1);
     }
   }
 
   // Employee Salary payment calculation
-  if (!paused){
-  if (millis() - employeePayTime > params.timePay * 1000) {
-    Expenses += params.workerPay * params.employees;
+  if (!paused) {
+    if (millis() - employeePayTime > params.timePay * 1000) {
+      Expenses += params.workerPay * params.employees;
 
-    employeePayTime = millis();
-  }}
+      employeePayTime = millis();
+    }
+  }
 
   // Customers coming in intervals
   let sRating = map(ratings, 1, 5, 1, 2);

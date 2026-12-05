@@ -1,3 +1,4 @@
+"use strict"
 class furniture{
   // A parent class for all of the furniture 
   constructor(l){

@@ -1,5 +1,5 @@
 "use strict"
-  class customer extends person {
+class customer extends person {
   constructor(posx, posy, speed, group, id) {
     super(posx, posy, speed);
     this.rad = 20;

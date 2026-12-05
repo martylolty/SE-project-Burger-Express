@@ -1,3 +1,4 @@
+"use strict"
 class table extends furniture {
   // The tables in the restaurant
   constructor(l, tn, id) {

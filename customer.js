@@ -1,4 +1,4 @@
-"use strict"
+"use strict";
 class customer extends person {
   constructor(posx, posy, speed, group, id) {
     super(posx, posy, speed);

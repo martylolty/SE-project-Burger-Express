@@ -1,3 +1,4 @@
+"use strict"
 class ingredient extends furniture{
   // Ingredient tables for employees to grab from
   constructor(l, tn){

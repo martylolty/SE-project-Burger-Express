@@ -2,25 +2,32 @@
 class Employee extends person {
   constructor(posx, posy, empNumber) {
     super(posx, posy);
+    //positioning and apperance variables
     this.pos = createVector(posx, posy);
     this.radius = 10;
-    this.wanderTarget = this.pickKitchenSpot();
     this.color = color(0, 0, 255);
-    this.time = millis();
-    this.order = null;
+    this.wanderTarget = this.pickKitchenSpot();
+
+    //cooking variables
     this.cookLength = 0;
     this.stove = null;
     this.ingredientTable = null;
     this.cookSpeed = 0.1
+    this.food = null;
+    this.cooking = false
+    this.ingredientsCollected = false;
+
+    //time and state variables
     this.state = "wandering";
+    this.time = millis();
     this.pauseTimer = 0;
+    this.pause = false;
+
+    //customer variables
     this.employeeNumber = empNumber;
     this.orderX = 687.5;
     this.orderY = 230 + (empNumber - 1) * 30;
-    this.food = null;
-    this.ingredientsCollected = false;
-    this.pause = false;
-    this.cooking = false
+    this.order = null;
   }
   //method to pick a random spot in the kitchen for the employee to wander to
   pickKitchenSpot() {

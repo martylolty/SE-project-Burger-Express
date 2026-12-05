@@ -1,4 +1,5 @@
 class ReviewC {
+  // Reviews pop up  in the management bar with different results depending on how the customer rates the service
   constructor(star, x, y) {
     this.star = star;
     this.transparency = 0;
@@ -11,6 +12,7 @@ class ReviewC {
     this.maxY = 775 - this.y
     this.pause = false
 
+    // Chooses a random review from the list of specific staar reviews depending on their rating
     if (this.star == 1) {
       this.comment = star1[floor(random(0, star1.length))];
     } else if (this.star == 2) {
@@ -24,6 +26,7 @@ class ReviewC {
     }
   }
 
+  // Displays the text, then slowly fades out. Can be paused to read better
   display() {
     textSize(12)
     textAlign(LEFT);
@@ -43,6 +46,7 @@ class ReviewC {
     textAlign(CENTER);
     
   }
+  // Pausing and unpausing variables to read reviews easier
    freeze(){
     this.pause = true
   }
